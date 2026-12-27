@@ -1,0 +1,1419 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.22in,textheight=9.05in,centering,footskip=28pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A uniform gap above half entropy for quantum limits on closed hyperbolic manifolds},pdfauthor={Qian Peng and Peiwei Wu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+\let\originalthanks\thanks
+\renewcommand{\thanks}[1]{\originalthanks{#1}\hspace{.32em}}
+\title{\Large\bfseries A uniform gap above half entropy for quantum limits\\[2pt] on closed hyperbolic manifolds}
+\author{Qian Peng\thanks{Corresponding author: Qian Peng (\href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}).} and Peiwei Wu}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\vspace{-1.1em}
+
+\begin{abstract}
+For each $d\ge3$ we prove that the metric entropy of every quantum limit on a closed real
+hyperbolic $d$-manifold exceeds $(d-1)/2$ by a positive constant depending only on $d$. The result
+holds for quasimodes of width $o(h/|\log h|)$. We encode a putative sequence approaching half
+entropy by two coupled paths of orbit costs. A fourth moment of a boundary oscillatory integral
+produces a family of products of reflections. Expansion on the span of the reflecting directions
+forces the maximal path slope to be an integer. In the remaining case of equal tangent and normal
+dimensions, differences of matrices with nearly equal dilations recover oscillation along a common
+tangent plane.
+\end{abstract}
+
+\section*{Introduction}
+Let $M$ be a closed real hyperbolic manifold of dimension $d$, with sectional curvature $-1$. Put
+$n=d-1$. The unit-speed geodesic flow $\varphi_t$ on $S^*M$ has topological entropy $n$. Write
+$h_{\rm KS}(\mu)$ for the Kolmogorov--Sinai entropy of its time-one map with respect to an
+invariant probability $\mu$, using natural logarithms.
+
+Anantharaman and Nonnenmacher \cite[Theorem~1.2, (1.3) and Remark~1.3]{AN} proved the lower bound
+$n/2$ for semiclassical measures, including the quasimodes below. Can equality occur? Two invariant
+measures illustrate the difficulty. The average of Liouville probability and a periodic-orbit
+probability has entropy $n/2$ by affinity and has full support. When $n$ is even, a closed immersed
+totally geodesic submanifold of dimension $1+n/2$, if present, gives another example by pushing
+forward its Liouville probability. A finite cover by embedding charts bounds the fiber sizes, so
+entropy is preserved.
+
+Let $H_h=-h^2\Delta_M$ with $-\Delta_M\ge0$. A semiclassical limit along a subsequence $h\to0$ is characterized by
+\[
+ \langle\operatorname{Op}_h(a)u_h,u_h\rangle\longrightarrow\int a\,d\mu
+ \qquad(a\in C_c^\infty(T^*M))
+\]
+in any standard semiclassical quantization.
+\begin{theorem}\label{main}
+For every integer $d\ge3$ there exists $\epsilon_d>0$ such that on every closed real hyperbolic
+$d$-manifold, if $u_h\in H^2(M)$ satisfies
+\[
+ \|u_h\|_{L^2(M)}=1,\qquad \|(H_h-1)u_h\|_{L^2(M)}=o(h/|\log h|),
+\]
+then every semiclassical limit satisfies
+\[
+                      h_{\rm KS}(\mu)\ge\frac{d-1}{2}+\epsilon_d .
+\]
+\end{theorem}
+
+For normalized Laplace eigenfunctions with eigenvalues $\lambda^2\to\infty$ take $h=\lambda^{-1}$.
+This proves the strict inequality of Dyatlov \cite[Conjecture~9, p.~3715]{D} in dimensions $d\ge3$,
+with a gap uniform over the manifold in each dimension. Each sequence realizing a limit lives on a
+fixed manifold. We obtain no effective value of $\epsilon_d$ or uniformity as $d\to\infty$. We make
+no assertion for a fixed positive multiple of $h/|\log h|$.
+
+\begin{corollary}\label{sheet}
+Let $i:\Sigma^j\to M^d$ be a totally geodesic isometric immersion of a closed manifold with $2j\le
+d+1$. If $\pi:S^*M\to M$ is the footpoint projection, then every limit in Theorem~\ref{main}
+satisfies $\pi_*\mu(i(\Sigma))<1$.
+\end{corollary}
+
+Kim and Miller \cite[Theorems~1.1 and~1.2]{KM} showed that the support of a quantum limit contains
+the unit bundle of a compact immersed totally geodesic submanifold of dimension at least two. A
+full-support mixture as above already meets the support condition. The component bounds of Wu and
+Peng \cite[Theorems~C and~D]{res} give the stronger upper bound $1/2$ on projected mass for $1\le
+j$ and $2j\le d$ in the present residual regime. At $2j=d+1$ the two component classes in that
+comparison can overlap. Here the intrinsic entropy equals the old threshold, and strictness is
+decisive.
+
+Wu and Peng \cite[Theorem~1]{three} proved the three-dimensional bound with an explicit constant.
+We give a common proof, including the exceptional line argument for $d=3$ in Section~\ref{sec10}.
+The new range starts at $d=4$. For surfaces Cohen and Dyatlov have announced an improved entropy
+bound \cite{talk}. Our argument concerns boundary dimension at least two.
+
+\subsection*{Outline of the proof}
+Suppose the conclusion fails in a fixed dimension. For each $j\ge1$ choose a manifold $M_j$ and a
+limit $\mu_j$ with entropy below $n/2+1/j$. We may work with connected manifolds. Indeed, on a
+disconnected compact manifold pass to a subsequence on which the squared norms on its finitely many
+components converge. Each component of positive limiting weight gives, after normalization, a
+sequence with the same residual bound. Entropy is the weighted average of the component entropies.
+
+We develop the two couplings of \cite{three} in Sections~\ref{sec1} and~\ref{sec2}. A path records
+the cumulative cost of naming an orbit segment on the time scale $\log(1/h)$. One coupling compares
+almost a full unit of forward time with almost a full unit of backward time. A second uses two
+adjacent short intervals to link the slopes at opposite ends of a single path. These laws live on a
+common compact space even when the injectivity radii of $M_j$ tend to zero. Equality in the limit
+forces complementary growth at dual scales and equal initial slopes on a pair of paths.
+
+The paired fourth moment in Section~\ref{sec3} builds on the scalar oscillatory argument of Cohen
+and Dyatlov \cite[Section~3.2]{CD} and the planar argument of \cite{three}. In the plane one can
+use complex scalar multiplication. In higher dimensions the mixed derivatives give ordered products
+of reflections. The dense graph argument in Section~\ref{sec4} gives one large set with small sums
+under many of these matrices. They can all preserve a common normal space. To apply He's expansion
+theorem \cite[Theorem~3]{He}, we first pass to a projection, retaining the sum bounds relative to
+the size of the projection even at a coarser resolution.
+
+Let $q$ be the essential supremum of the initial slope. On a pair starting sufficiently close to
+$q$, expansion forces the relevant span to have dimension exactly $q$. This yields a common round
+subsphere in Section~\ref{sec6}. If $q>n/2$, even the full $n-q$ normal directions cannot account
+for the initial growth. Tangential growth must then continue up to time one, contradicting the
+endpoint identity.
+
+For example, in $d=4$ integrality leaves $q=2,3$. Continuation would force initial slope $1,0$,
+respectively, both impossible. In $d=5$ the value $q=2$ survives. A change from a plane
+$E\subset\mathbb R^4$ to its orthogonal complement would preserve all the scalar growth exponents.
+The difference of two distinct reflections in $E$ is invertible there, whereas equally scaled
+normal actions cancel. For higher-dimensional $E$ one difference has rank at most two.
+Section~\ref{sec8} uses several differences on independent inputs to recover the entire tangent
+space. This keeps the sets thin in the normal directions down to the scale at which the Fourier
+estimate of Section~\ref{sec9} gives a contradiction.
+
+All geometric vector spaces are real. The oscillatory weights may be complex.
+
+\section{Orbit costs and path laws}\label{sec1}
+
+Here we work on one fixed manifold and realizing subsequence. Semiclassical ellipticity and the
+spectral theorem localize the mass to $S^*M$, with total mass one. For any compactly supported
+order-zero test operator $A$, the expectation of $[H_h,A]$ is $o(h)$. The Hamiltonian field of
+$|\xi|^2$ on the unit shell is twice the unit-speed generator, giving invariance under $\varphi_t$.
+One may pass to the oriented double cover, normalizing the pullback by $2^{-1/2}$. Local
+quantization projects any lifted limit to the original one. The finite extension has zero relative
+entropy since the initial sheet specifies the whole lifted orbit.
+
+\subsection{Coding at fixed block length}\label{sec1.1}
+
+Let $L=\log(1/h)$ and fix a large positive integer $T$. Bowen diameter means diameter for the
+distance $\sup_{0\le t\le T}d(\varphi_t z,\varphi_t z^\prime)$ in a fixed smooth metric on the unit
+bundle. Fix a sufficiently small diameter bound depending on $M$. There is a finite cover by sets
+$C_i$ of small Bowen diameter during $[0,T]$, a probability vector $p_i>0$, and a smooth function
+$a_T$ on $S^*M$ such that
+\begin{equation}\label{e1}
+ \begin{gathered} 0\le a_T\le n+O_M(T^{-1}),\quad
+ \int a_T\,d\mu\le h_{\rm KS}(\mu)+o_T(1),\\
+ \forall z\ \exists i:\ z\in C_i,\quad -\log p_i\le T a_T(z).       \end{gathered}
+\end{equation}
+Choose a finite partition $\mathcal D$ with $\mu$-null boundaries and diameter sufficiently small
+to control one further unit of flow. A name is an atom of $\bigvee_{j=0}^{T-1}\varphi_{-j}\mathcal
+D$. Include each name of positive mass $p$ in the cover with probability $p/2$. Give the remaining
+probability equally to a supplementary cover of $N\le C_M e^{nT}$ sets. Indeed, take small lifted
+phase charts and mesh the forward endpoint at spacing $c e^{-T}$, the other coordinates at fixed
+small spacing. Rays from a common origin obey
+$\sinh(d_t/2)=\sinh(t)\sin(\alpha/2)$ at angular separation $\alpha$. Moving the initial vector
+with fixed forward endpoint gives a small longitudinal shift and a contracting displacement.
+Control of positions through $T+1$ controls unit vectors through $T$ by the two positions one unit
+apart. Choose the Bowen diameter well below the injectivity radius on the unit bundle.
+
+Put $c_*=\log(2N)/T,\ c_p=\log(2/p)/T$. Invariance makes the boundaries of all names null. On the
+disjoint name interiors take smooth bumps $\eta_p$ in $[0,1]$ equal to one on compact cores missing
+at most $1/T$ of the total mass. Index bumps by names even when masses coincide. Then
+$a_T=c_*-\sum\eta_p(c_*-c_p)_+$ works. Its integral is at most the partition name entropy divided
+by $T$, plus $(\log2+c_*)/T$. The entropy of the length-$T$ names divided by $T$ converges to the
+rate of this fixed partition. This gives \eqref{e1}.
+
+Extend $a_T$ radially. On the rescaled time axis put $b_z(s)=a_T(\varphi_{jT}z)$ for $jT\le Ls<(j+1)T$. Define
+\[
+ F_h(t)=\int_0^t b_z(s)\,ds,\qquad G_h(t)=\int_{-t}^0 b_z(s)\,ds
+ \qquad(0\le t\le1).
+\]
+Write $N_r(A)$ for the least number of radius-$r$ balls covering $A$. In a fixed small lifted
+chart, let $Y$ be the forward endpoints of vectors whose paths $F_h$ are within $\omega$ of $f$ on
+$[0,\rho]$, thickened by $O(h^\rho)$, where $\rho<1$. Uniformly for $0\le u\le v\le\rho$,
+\begin{equation}\label{e2}
+ N_{h^v}(Y\cap B(z,h^u))
+       \le C_{M,T} h^{-[f(v)-f(u)]-2\omega}.
+\end{equation}
+For endpoints in a ball of radius $O(h^u)$, the corresponding lifts at time $uL$ occupy a bounded
+cluster by the ray estimate. Split it into a bounded number of balls of radius much smaller than
+the injectivity radius. The bound may depend on $M$. In each ball equal label strings for the
+blocks meeting $[uL,vL]$ force the lifts to remain close up to $vL$. The unique deck transformation
+witnessing closeness is locally constant and starts as the identity. Comparing at $vL$ to rays with
+a common origin bounds the original endpoint diameters by $O(h^v)$. The strings have cost at most
+$L(f(v)-f(u)+2\omega)+2T\|a_T\|_\infty$. Here we choose a label as in \eqref{e1} at each block
+start. Each selected string thus has probability at least
+$\exp(-2T\|a_T\|_\infty)h^{f(v)-f(u)+2\omega}$. Products of the label probabilities over all
+strings on that block range sum to one. This gives \eqref{e2}, including the two partial blocks.
+For backward endpoints $X$ use the blocks meeting $[-vL,-uL]$ and start the closeness comparison at
+$-uL$. The same forward labels control each entire block. Since $h^\rho\le h^v$, thickening changes
+the counts by a bounded factor. We use \eqref{e2} also for balls whose radii are multiplied by
+fixed constants, by bounded subdivision.
+
+\subsection{One-sided propagation}\label{sec1.2}
+
+Use a compactly supported smooth function $\psi$ equal to the square root on the energy range
+$[1/16,16]$ and a neighborhood thereof, $P_h=\psi(H_h)$, $U(t)=\exp(-itP_h/h)$, and a radial cutoff
+$0\le\chi\le1$ supported in $1/4<|\xi|<4$, equal to one near the unit shell. Write
+$C=\chi(\sqrt{H_h})$. Spectral calculus gives
+\[
+ Cu_h=u_h+o(1),\qquad
+ \sup_{|t|\le 2L}\|U(t)u_h-e^{-it/h}u_h\|
+ \le (2L/h)\|(P_h-1)u_h\|=o(1).
+\]
+Indeed $|\psi(x)-1|+|1-\chi(\sqrt{x})|\le C_1|x-1|$ on $x\ge0$.
+
+For smooth real tests $p,r$ of finitely many evaluations through $\rho<1$, form
+\[
+ A(p)=\operatorname{Op}^{L_s}_h(\chi p(F_h)),\qquad
+ B(r)=\operatorname{Op}^{L_u}_h(\chi r(G_h)).
+\]
+At fixed energy the weak stable and unstable leaves fix the forward and backward endpoints,
+respectively. We use Dyatlov--Jin \cite[Appendix~A, (A.22)--(A.24) and Lemmas A.4--A.8]{DJ} and
+Kim--Miller \cite[(2.18)--(2.24)]{KM} for the calculus in arbitrary dimension. For $\rho<\sigma<1$,
+the symbols belong to the one-sided classes with indices $(\sigma,0)$. Thus $j$ arbitrary
+differentiations and any fixed number of differentiations tangent to the indicated Lagrangian
+foliation cost $O(h^{-j\sigma})$, with constants depending on the vector fields and the test. In a
+moving frame upstairs on the coframe bundle the stable, unstable and neutral fields scale by
+$e^{-t},e^t,1$ for positive time. Pushing ordered products through the flow gives a cost
+$O_T(h^{-\rho})$ per free derivative, bounded cost for derivatives along the forward leaves, and
+the exchanged bounds for negative time. Local sections and radial extension preserve these bounds.
+Each evaluation is a linear combination with absolute coefficient sum at most one. Fixed smooth
+tests therefore have uniform seminorms. For a fixed symbol $a$ supported on the working annulus,
+positive-time conjugation gives
+\[
+ U(-t)\operatorname{Op}_h(a)U(t)=
+ \operatorname{Op}^{L_s}_h(a\circ\varphi_t)+O_T(Lh^{1-\sigma})
+ \quad(0\le t\le\rho L+O(T)),
+\]
+and the opposite foliation applies in negative time. The all-dimensional use of the surface
+propagation formula also follows by telescoping the bounded-time conjugation formula with these
+derivative bounds. Products and adjoints within one calculus have errors $O(h^{1-\sigma})$. All
+operator errors are in $L^2\to L^2$. Positivity modulo $o(1)$ and the norm bound by symbol supremum
+plus $o(1)$ hold. Ordinary radial cutoffs may be moved to the right in that calculus and removed on
+$u_h$.
+
+Take a subsequence at fixed $T$ on which forward expectations converge for the countable algebra of
+rational polynomials in evaluations at rational times below one. Nondecreasing paths starting at
+zero with Lipschitz bound $\|a_T\|_\infty$ form a compact space in uniform norm. The algebra
+separates points including time one by continuity. The functional on this algebra is positive and
+has norm one by the preceding estimates and $Cu_h=u_h+o(1)$. Uniform approximation and the
+representation theorem give a law $\mathcal P_T$, also valid for fixed smooth tests and squared
+norms. The same argument with $\chi^2$ gives the same law, since the extra spectral cutoff acts as
+the identity up to $o(1)$ on $u_h$. Take a weak limit $\mathcal P$ along $T\to\infty$.
+
+\subsection{Translating mixed moments}\label{sec1.3}
+The joint distribution needed below involves two neighboring intervals. The one-sided calculus
+applies after a common translation as long as their combined length is strictly less than one.
+
+Let $A_T$ quantize the radial extension of $a_T$ times a smooth annular cutoff equal to one near
+$\supp\chi$, with support in the range where $\psi$ represents unit-speed propagation. Put
+\[
+ D_j=U(-jT)A_T U(jT),\qquad D_j^{(*)}\in\{D_j,D_j^*\}.
+\]
+Each evaluation in a polynomial test is a weighted sum of block values, with weights given by
+lengths of intersections on the rescaled time axis. For a product of polynomial tests of fixed
+degrees the sum of absolute coefficients in the expansion is bounded independently of $h$. Within
+each separate test we may therefore use the conjugation and product estimates to replace a monomial
+by the corresponding word in the $D_j$'s, keeping its radial cutoff $C$, up to $o(1)$. No estimate
+for composition across the two foliations has been used.
+
+Suppose the blocks in the entire expansion range from $j_-$ to $j_+$, with $(j_+-j_-)T\le bL+O(T)$
+for a fixed $b<1$ and $|j_-T|\le L+O(T)$. For every word $W$ in the expansion, with factors in the
+indicated order and with any intervening $C$'s left in place, we have
+\[
+ \begin{aligned}
+ U(j_-T)\Big(\prod_{\nu=1}^m D_{j_\nu}^{(*)}\Big) U(-j_-T)
+   &=\prod_{\nu=1}^m D_{j_\nu-j_-}^{(*)},\\
+ \langle Wu_h,u_h\rangle
+   &=\langle U(j_-T)WU(-j_-T)u_h,u_h\rangle+o(1).
+ \end{aligned}
+\]
+The first identity uses the group law and $[U(t),C]=0$. In the second, the error is bounded by
+$2\|W\|\,|j_-T|\|(P_h-1)u_h\|/h$, uniformly $o(1)$. The same $j_-$ works for every monomial. After
+translation all factors lie in the forward calculus with an exponent strictly between $b$ and one.
+Its product rule evaluates the translated word, and the radial cutoffs can be removed on the state.
+The time endpoints shift by $-j_-T/L$. Rounding the common starting time to a block boundary
+changes each integral by $O_T(T/L)$. We may sum the errors by the coefficient bound and then
+approximate fixed smooth tests by polynomials, taking the semiclassical limit before removing the
+approximation.
+
+For smooth tests $p,r$ on the two single values at $t$ with $2t<1$ the resulting moment is
+\[
+ \lim_{h\to0}\langle A(p)B(r)u_h,u_h\rangle
+   =\int p(H(2t)-H(t))\,r(H(t))\,d\mathcal P_T(H),
+\]
+and the reversed order gives the same value. Translating an interval in positive time alone
+similarly gives stationarity of all finite collections of increments within that interval.
+
+Consequently a path $f$ of law $\mathcal P$ is nondecreasing and $n$-Lipschitz. Its increments are
+stationary on the unit interval, meaning that the law of the whole path $f(a+\cdot)-f(a)$ up to
+length $b$ depends only on $b$ for $a+b\le1$. Its mean is $mt$ with $m\le h_{\rm KS}(\mu)$, since
+each single block has limiting expectation $\int a_T\,d\mu$ uniformly in its index, by translation,
+and \eqref{e1} applies. The backward law is the reversal $f(1)-f(1-\cdot)$. At $0<t<1/2$ the joint
+forward and backward short values have the law
+\begin{equation}\label{e3}
+                    (H(2t)-H(t),H(t)),\qquad H\sim\mathcal P.
+\end{equation}
+These statements first hold with $\mathcal P_T$, the corresponding Lipschitz bound and mean $\int
+a_T\,d\mu$. For example the two intervals $[-t,0]$ and $[0,t]$ translate to $[0,t]$ and $[t,2t]$,
+respectively. Values at full span follow by continuity where only a one-sided path is involved.
+
+The two full paths need not have a joint law given by a mixed moment calculation. We next construct
+a coupling using operator norms.
+
+\section{Two couplings and the limiting equality}\label{sec2}
+
+\subsection{An operator matching}\label{sec2.1}
+\begin{lemma}[Matching by operator norms]
+Let $A=(A_i), B=(B_j)$ be finite columns with norms at most $1+o(1)$ and
+$A^*Au_h=B^*Bu_h=u_h+o(1)$. Along a subsequence take limits of all squared marginal norms on $u_h$
+and all $\|A_iB_j^*\|$. Join $i,j$ when the last limit is positive. There is a coupling of the
+limiting squared norms supported on these edges.
+\end{lemma}
+\begin{proof}
+For a row set $I$ with neighbors $J$, insert $B^*B$ to the right of $A$. The off-edge block from
+$J^c$ to $I$ has norm $o(1)$ since the columns have fixed lengths. The other block is a compression
+of $AB^*$, of norm at most $1+o(1)$. Thus
+$\sum_{i\in I}\lim\|A_i u_h\|^2\le\sum_{j\in J}\lim\|B_j u_h\|^2$.
+Both totals are one. The finite max-flow min-cut theorem gives the desired coupling.\end{proof}
+
+Use $A_i=A(p_i)$, $B_j=B(r_j)$ from smooth square partitions of unity (so $\sum_i p_i^2=\sum_j
+r_j^2=1$) on the respective finite evaluation vectors. Each column square is $C^2+o(1)$ by the
+one-sided calculus.
+
+\subsection{From an edge to a boundary integral}\label{sec2.2}
+
+Insert a finite ordinary microlocal partition at the common annulus between $A_i$ and $B_j^*$. The
+exterior costs $o(1)$, so one small lifted patch retains a positive norm along a subsequence.
+Normalize the lift by a hyperbolic isometry so the reference vector is at the ball center and the
+opposite endpoints are at fixed antipodal points. A common stereographic chart away from them
+places the projections in two bounded Euclidean balls with separation comparable to one. Their
+diameters may be taken smaller than any prescribed dimensional constant from the outset.
+
+In these charts an edge gives forward and backward projection sets $Y_c,X_c$ and
+\begin{equation}\label{e4}
+ \begin{gathered} B_h v(x)=(2\pi h)^{-n/2}\int e^{i\Phi(x,y)/h}b(x,y)v(y)\,dy,\\
+ \Phi=w\log|x-y|,\quad c\le |w|\le C_0,\quad
+ \|1_{X_c} B_h 1_{Y_c}\|\ge c_{\rm edge}>0.                           \end{gathered}
+\end{equation}
+The smooth amplitude is bounded in each fixed seminorm at a fixed stage, with support in the
+separated patches. Here $Y_c$ is on the input side and $X_c$ on the output side. The norm is the
+operator norm on $L^2(\mathbb R^n,dx)$. The sets incorporate a thickening of order $h^\sigma$.
+
+Here are the localization details. We use Dyatlov--Zahl \cite[Lemmas~4.7--4.9 and (4.51)]{DZ} and
+Kim--Miller \cite[(6.12)--(6.15), (6.29)--(6.31)]{KM}. The canonical charts $\kappa_-,\kappa_+$
+have respective base coordinates $(E,B_+),(E,B_-)$, energy $E=|\xi|$ and forward or backward
+endpoint. They straighten the two foliations to the vertical one. Quantize them with local inverses
+on the same lifted patch. Between bounded exterior factors the localized product is $V_-\mathcal B
+V_++o(1)$, with vertical calculus operators on the corresponding symbol supports and $\mathcal B$ a
+compactly microlocalized quantization of $\kappa_-\kappa_+^{-1}$. This is the inverse transition of
+\cite[Lemma~4.9]{DZ}. It is an ordinary order-zero factor $A_0$ on the left of the model
+\[
+ (2\pi h)^{-n/2}\int_{S^n}
+ e^{iE\log(|\omega-\omega'|^2/4)/h}\beta(\omega,\omega')v(E,\omega')\,d\omega'
+\]
+modulo $O(h^\infty)$. Use an off-diagonal cutoff elliptic on the compact graph patch.
+
+Compose $V_-A_0$ before any fiber restriction since $A_0$ may mix energies. Insert an ordinary
+energy cutoff in a fixed compact positive band covering the microlocalized energies. The model is
+uniformly bounded there by the nondegenerate mixed Hessian estimate, or by integration by parts in
+its adjoint product. Project the localized vertical supports onto the endpoint variables over the
+\emph{whole} band. Smooth base multipliers equal to one on the projections and supported on
+$O(h^\sigma)$ enlargements are obtained by convolution and have derivative bounds
+$O_k(h^{-k\sigma})$. Inserting them next to the model costs $o(1)$ by vertical composition, with
+compact momentum cutoffs if needed as in (4.51) of Dyatlov--Zahl. In fact the supports on the two
+sides are those of $\chi p_i(F_h)$ and $\chi r_j(G_h)$ in the patch, expressed in the respective
+charts. On either side multiplication by the complement of the inserted cutoff gives zero principal
+product and remainder $O(h^{1-\sigma})$. If $\mathcal B_E$ denotes the model at energy $E$, the
+middle operator acts fiberwise, with norm at most
+\[
+ \operatorname*{ess\,sup}_{E}
+       \|1_{Y_c}\mathcal B_E1_{X_c}\|_{L^2(S^n)\to L^2(S^n)}
+\]
+in the spherical coordinates, where the sets include the multiplier supports. The exterior factors
+have bounded norm. Thus the positive lower bound on the original edge gives a positive lower bound
+on this supremum, and we can now choose a fiber. Take the adjoint to put the backward set on the
+output. The chord formula for stereographic projection gives $|w|=2E$, a row phase, a column phase
+and smooth density factors. This proves \eqref{e4}. The argument applies unchanged to a product of
+forward factors on the left.
+
+\subsubsection*{The long coupling}
+
+Take $T\to\infty$ along the laws in Section~\ref{sec1}. At each stage use a finite evaluation mesh
+through $\rho\uparrow1$, with gaps and support diameters tending to zero. For this fixed mesh take
+the operator limits first. Write $\mathcal P_T^-$ for the reversed law and $\gamma_{ij}$ for the
+flow obtained by matching. For each pair of positive marginal weights put
+\[
+ d\nu_i=\frac{p_i^2\,d\mathcal P_T}{\int p_i^2\,d\mathcal P_T},\qquad
+ d\nu_j^-=\frac{r_j^2\,d\mathcal P_T^-}{\int r_j^2\,d\mathcal P_T^-}.
+\]
+The probability $\sum_{ij}\gamma_{ij}\nu_i\otimes\nu_j^-$ has precisely the two prescribed marginal
+laws. Ignore zero masses. A weak limit gives a long coupling with marginals $\mathcal P$ and its
+reversal. For example, at mesh spacing $\Delta$ and label diameter $\delta$ two paths in the same
+label support differ by at most $\delta+2\|a_T\|_\infty\Delta$ in uniform norm up to $\rho$. Every
+support pair $(f,g)$ is approached by positive-mass edges along a subsequence. Indeed shrinking
+open neighborhoods have positive mass, and the mesh and Lipschitz bounds control \emph{all} paths
+in the corresponding symbol supports up to $\rho$.
+
+Choose $h$ on these subsequences small enough to absorb all stage constants, including inverse edge
+bounds and finitely many amplitude seminorms, into $h^{-o(1)}$, for example using $h^{-1/j}$ at
+stage $j$. By \eqref{e2}, throughout $0\le u\le v\le1$,
+\begin{equation}\label{e5}
+ \begin{aligned} N_{h^v}(Y_c\cap B(z,h^u))&\le h^{-[f(v)-f(u)]-o(1)},\\
+ N_{h^v}(X_c\cap B(z,h^u))&\le h^{-[g(v)-g(u)]-o(1)}.                \end{aligned}
+\end{equation}
+Beyond $\rho$ the additional exponent loss is at most $n(1-\rho)$ by Euclidean subdivision. The
+norm in \eqref{e4} is now at least $h^{o(1)}$. Here and below such lower bounds mean at least
+$h^\eta$ eventually for every fixed $\eta>0$.
+
+For $h\le r\le1$ the adjoint product gives
+\begin{equation}\label{e6}
+ \|1_{X_c}B_h1_{Y_c}\|^2
+ \le h^{-n-o(1)}\sup_z|Y_c\cap B(z,r)|\,|X_c(O(h/r))|,
+\end{equation}
+where $|\,\cdot\,|$ denotes volume and $X_c(\delta)$ is the $\delta$-neighborhood of $X_c$.
+Majorize $1_{X_c}$ by a smooth nonnegative cutoff at scale $h/r$. One can use the convolution of
+the indicator of the $2h/r$-neighborhood with a unit-mass bump of radius $h/r$, so derivatives of
+order $j$ cost $O_j((r/h)^j)$. The norm of the difference of the two output phase gradients is
+\[
+ \frac{|w|\,|y-y'|}{|x-y|\,|x-y'|}.
+\]
+Higher derivatives of the phase difference are $O_j(|y-y'|)$. Integrating by parts gives decay
+$(1+|y-y'|/r)^{-N}$, uniformly on the amplitude support. A dyadic annulus of radius $2^jr$ is
+covered by $O(2^{jn})$ balls of radius $r$. Thus $N>n$ suffices in Schur's test. Fixed enlargements
+cost bounded covering factors. At $r=h^{1-t}$ the volume exponents in \eqref{e6} are
+$n-f(1)+f(1-t)$ and $nt-g(t)$, up to $o(1)$. The resulting upper bound is
+$h^{nt-g(t)-f(1)+f(1-t)-o(1)}$. Its exponent cannot be strictly positive by \eqref{e4} along the
+diagonal. Applying the same argument to the adjoint gives the two inequalities
+\begin{equation}\label{e7}
+ g(t)+f(1)-f(1-t)\ge nt,\qquad f(t)+g(1)-g(1-t)\ge nt.
+\end{equation}
+In particular $f(1)+g(1)\ge n$ and $m\ge n/2$.
+
+\subsection{A constraint on a single path}\label{sec2.3}
+
+For each $0<t<1/2$ include $t$ in the long forward mesh and eventually take $\rho>1-t$. Couple that
+column instead to $D_{jk}=S_j R_k$, where $R_k,S_j$ are square-partition tests of the short forward
+and backward values at $t$. Then
+\[
+ D^*D=\sum_k R_k^*(C^2+o(1))R_k=C^4+o(1).
+\]
+The column $D$ has norm at most $1+o(1)$ and $D^*Du_h=u_h+o(1)$. The short squared norm law is
+\eqref{e3}, by translating $R_k^*S_j^*S_jR_k$ as a single word of span $2t<1$. In particular the
+limiting label weight is the integral of the product of the two squared tests against that ordered
+law. Sample the short pair jointly conditional on the label. In $A_i R_k^* S_j^*$ the two forward
+tests must overlap at $t$, or the first product is negligible by the forward calculus. Thus the two
+forward $t$-values agree up to the sum of the label diameters. Only this overlap and the norm
+estimate on an edge are needed for the long test. Use \eqref{e6} with $r=h^{1-t}$. A backward value
+$V$ at $t$ gives at most $h^{-V-o(1)}$ endpoint balls of radius $h^t$ by the whole negative block
+range. The backward volume exponent in \eqref{e6} is now $nt-V$, and the forward local exponent
+remains $n-f(1)+f(1-t)$, up to vanishing errors. With the same order of limits as in
+Section~\ref{sec2.2} we obtain a coupling with
+\begin{equation}\label{e8}
+       f(1)-f(1-t)+V\ge nt,\qquad
+       (f(t),V)\ \overset{\rm law}=\ (H(2t)-H(t),H(t)).
+\end{equation}
+The marginal of $f$ is unchanged. The marginal of the ordered short pair is fixed by \eqref{e3},
+regardless of how the two columns were matched. No simultaneous coupling for different $t$'s is
+asserted.
+
+\subsection{Varying the manifold}\label{sec2.4}
+
+Return to the manifolds $M_j$ in the introduction. For each $j$ we have taken $h\to0$ at fixed $T$
+and fixed tests, then $T\to\infty$. Denote the resulting forward law by $\mathcal P_j$. By
+\eqref{e1} and \eqref{e7},
+\[
+ n/2\le m_j=\int f(1)\,d\mathcal P_j(f)
+       \le h_{\rm KS}(\mu_j)<n/2+1/j.
+\]
+Take a weak limit of the long couplings, and by a diagonal subsequence take limits of the short
+couplings for a countable sequence of $t$ decreasing to zero. All paths lie in the compact space of
+nondecreasing $n$-Lipschitz functions on $[0,1]$ starting at zero. Equations \eqref{e7},
+\eqref{e8}, stationarity, reversal and the mean identity pass to the limit by continuity. The
+limiting forward law $\mathcal P$ has mean $mt$ with $m=n/2$.
+
+Fix any support pair $(f,g)$ of the limiting long coupling. At step $l$ take $j_l$ increasing and a
+support pair $(f_l,g_l)$ on $M_{j_l}$ with
+\[
+ \max(\|f_l-f\|_\infty,\|g_l-g\|_\infty)<1/l.
+\]
+The open ball has positive limiting mass, so it has positive mass for all sufficiently large
+indices. From the sequence realizing this pair choose $h_l<h_{l-1}/2$ so that the exponent losses
+in \eqref{e5} are below $1/l$, the restricted norm in \eqref{e4} is at least $h_l^{1/l}$, and
+amplitude derivatives through order $l$ are bounded by $h_l^{-1/l}$. For $F=f,g$ we have
+\[
+ \sup_{0\le u\le v\le1}
+ |(F_l(v)-F_l(u))-(F(v)-F(u))|\le 2/l .
+\]
+Thus the exponent loss for the limit pair is at most $3/l$. Every additional fixed constant
+$C_l\ge1$ can be absorbed by taking $\log(1/h_l)>l\log C_l$ after fixing the manifold and tests.
+The normalized patches have fixed separation and the energies stay in a fixed positive compact
+interval. No lower bound on injectivity radii or common semiclassical threshold is needed.
+
+\subsubsection*{Endpoint slopes}
+
+By equality in expectation at time one, the nonnegative continuous excess $f(1)+g(1)-n$ vanishes on
+the entire support. The two nonnegative excesses in \eqref{e7} at $t$ and $1-t$, respectively, add
+to this same quantity. Thus
+\begin{equation}\label{e9}
+ f(1)+g(1)=n,\qquad g(t)=nt-f(1)+f(1-t).
+\end{equation}
+The one-sided derivatives $p_0=f'_+(0),p_1=f'_-(1)$ exist almost surely. Indeed by Fubini choose an
+interior time where differentiability holds almost surely, then transfer the left and right
+increment laws separately by stationarity. Existence is measurable using rational quotients and the
+Lipschitz bound. Both means are $n/2$ by bounded convergence applied to the difference quotients.
+For each short coupling, replacing $V$ by $f(t)$ in the inequality \eqref{e8} costs at most
+$|V-f(t)|$. Its expectation is determined by the short law. Thus
+\[
+ \mathbb E\left(n-\frac{f(1)-f(1-t)+f(t)}t\right)_+
+ \le \mathbb E\, |2H(t)-H(2t)|/t\longrightarrow0 .
+\]
+The limit on the right follows from the right derivative at zero and bounded convergence. The left
+side tends to $\mathbb E(n-p_0-p_1)_+$, so $p_0+p_1\ge n$ almost surely. The means force equality.
+Hence $g'_+(0)=p_0$ as well.
+
+Define
+\[
+ q=\operatorname*{ess\,sup}p_0,\qquad k=\lceil q\rceil .
+\]
+By stationarity the interior derivative has the same law at almost every fixed time, hence $f'\le
+q$ almost everywhere almost surely, by Fubini. Reversal gives the same for $g$. Thus both paths are
+$q$-Lipschitz. Select one long support pair from this full-measure event, also satisfying the
+endpoint identities. With $p$ the common initial derivative, we can require
+\begin{equation}\label{e10}
+  p>k-1,\qquad p>n-k\quad\text{if }k>n/2.
+\end{equation}
+If $q=n/2$ is integral, then $p=q=k=n-k$ and both paths equal $kt$ identically. In all cases with
+$q=n/2$ the paths are linear by the mean and the cap. When $q>n/2$, take $p>\max(k-1,n/2)$,
+possible by the essential supremum. When $q=n/2$ is nonintegral take $p=q$. We never require an
+unattained essential supremum to be attained. Fix this pair and its diagonal sequence for the rest
+of the proof.
+
+\subsubsection*{The resulting boundary problem}
+We retain just the following data. The paths satisfy \eqref{e9}, \eqref{e10} and have Lipschitz
+constant at most $q$. On two uniformly separated patches the operator \eqref{e4} satisfies
+\[
+ \|1_{X_c}B_h1_{Y_c}\|\ge h^{o(1)},\qquad
+ \|b\|_{C^j}\le h^{-o(1)}\quad\text{for each fixed }j,
+\]
+and the two sets satisfy the local covers \eqref{e5} simultaneously at all scales between $h$ and
+one. The parameter $w$ may vary in a fixed compact subset of $\mathbb R\setminus\{0\}$. We will
+show that these data are incompatible.
+
+\section{The paired moment on the boundary}\label{sec3}
+
+Write $A\preceq B$ for $A\le h^{-o(1)}B$, uniformly over any specified family along this sequence.
+Equivalently, $A\le h^{-\eta}B$ eventually for each $\eta>0$. Use $\succeq,\asymp_*$ for the
+reverse and two-sided comparisons. In contrast $\lesssim,\asymp$ allow fixed constants only. A
+quantity $\succeq1$ may tend to zero. Finite sums, products and fixed positive powers of subpower
+losses remain subpower. In a finite argument one may dominate a specified finite list of losses and
+reciprocals of lower-bound factors by a single $D=h^{-o(1)}\to\infty$, increasing it by fixed
+powers as needed. A failure of a subpower upper bound has a subsequence with a fixed positive power
+loss. We freely pass to such subsequences when proving uniform assertions by contradiction.
+
+\subsection{Discrete sets with fixed reference sizes}\label{sec3.1}
+
+Put $N_Y=h^{-f(1)}, N_X=h^{-g(1)}$. The covers \eqref{e5} give $|Y_c|\preceq h^n N_Y$ and
+$|X_c|\preceq h^n N_X$. The square of the restricted norm is at most the squared Hilbert--Schmidt
+norm, which is $\preceq h^{-n}|X_c||Y_c|$. Combining the lower bound in Section~\ref{sec2.4} with
+\eqref{e9} gives
+\[
+                 |X_c|\,|Y_c|\asymp_* h^n,\qquad N_XN_Y=h^{-n}.
+\]
+Use unit $L^2$ tests giving at least half the restricted norm. Truncate each at $D |X_c|^{-1/2}$ or
+$D |Y_c|^{-1/2}$ in modulus, setting larger values to zero. Take the tests supported in the two
+sets. The discarded $L^1$ mass is at most the corresponding square root of volume divided by $D$.
+By the kernel supremum, choosing a sufficiently large subpower $D$ makes the error less than half
+the test value. Rescale both functions to modulus at most one and remove the prefactor. The
+resulting integral has modulus at least a subpower factor times
+$h^{n/2}|X_c|^{1/2}|Y_c|^{1/2}/D^2$, hence $\succeq h^n$. Expand the cutoff amplitude on a larger
+periodic box. More than $2n$ bounded derivatives give an absolutely summable Fourier series with
+subpower norm, so some Fourier mode gives an integral of modulus $\succeq h^n$. Absorb its two
+characters into the test weights.
+
+Sample one independent uniform point from each positive-volume intersection with a half-open
+$h$-cube on each side. Multiply its test weight by the intersection volume divided by $h^n$. The
+expectation of the sum is the integral divided by $h^{2n}$. Some realization therefore gives finite
+sets and weights of modulus at most one with
+\begin{equation}\label{e11}
+ \left|\sum_{x\in X,y\in Y}a_x b_y e^{i\Phi(x,y)/h}\right|
+       \succeq N_XN_Y.
+\end{equation}
+There is bounded multiplicity in $h$-balls. Equation \eqref{e5} holds on the finite sets, with
+point counts allowed at $v=1$. In particular $|X|\preceq N_X,\ |Y|\preceq N_Y$. We keep the
+original reference sizes after all restrictions. A restriction is called large if it still
+satisfies \eqref{e11}. Its two cardinalities are then $\asymp_* N_X,\asymp_* N_Y$. The count bounds
+persist under restriction and uniformly bi-Lipschitz changes of charts.
+
+\emph{Alignment.} We use the following selection rule. Rotate the sum to be positive and discard
+rows whose real contribution is less than half the total divided by $|X|$. At least half the real
+sum remains. Now any subset of these rows of size $\succeq N_X$ retains \eqref{e11} while the
+columns are fixed. One can instead do this to columns. No positivity on one side is used after
+cutting the other side without repeating the rule.
+
+\subsection{Extraction of graphs}\label{sec3.2}
+
+The useful scales are determined by the mixed derivative. An input displacement of size $R$ changes
+the output frequency by order $R/h$. We will propagate large sums over distances $h/R$ but
+integrate over the larger distance $h/S$ to resolve input cells of size $S$. The duality \eqref{e9}
+ensures that the lower bound and the upper bound for this integral have the same branching factor.
+
+Fix $0<a<b<1$, write $\ell=b-a$, and require
+\[
+          0<\ell\le a,\qquad a+2\ell\le1.
+\]
+Use the scales and counts
+\begin{equation}\label{e12}
+ \begin{gathered}
+ R=h^a,\quad S=h^b,\quad s=S/R=h^\ell,\quad
+ D_x=h/S,\quad D'_x=h/R=sD_x,\\
+ A=h^{-f(a)},\quad M_b=h^{-[f(b)-f(a)]},\quad
+ Q=h^{-g(1-b)},\quad W=h^{-[g(1-a)-g(1-b)]}=s^{-n}/M_b .
+ \end{gathered}
+\end{equation}
+The last equality uses $g(1-a)-g(1-b)=n\ell-f(b)+f(a)$ from \eqref{e9}. We have $R^2\le S,\ D_x^2
+R\le h,\ D_x\le s$. Use a single nested half-open dyadic grid with side in $(r/2,r]$ at each
+requested scale $r$.
+\begin{lemma}[Paired fourth moment]\label{paired}
+From any large restriction one can take two input $R$-cubes $I,J$ with centers $y_I,y_J$,
+$|y_I-y_J|\succeq1$. Let $U,V$ consist of the centers of occupied $S$-cubes inside them, centered
+at their respective parents and divided by $R$. They have spacing at least $s/2$ and sizes $\preceq
+M_b$. There are $\asymp_* Q$ output representatives $x$, each an actual point in a distinct
+$D_x$-cube of population $\succeq N_X/Q$. For each there is a graph in $U\times V$ with $\succeq
+M_b^2$ edges whose sums $u+\Lambda_x v$ have $s$-covering number $\preceq M_b$, where
+\begin{equation}\label{e13}
+ R_z=I_n-2zz^{\mathsf T}/|z|^2,\qquad
+ \Lambda_x=\frac{|x-y_I|^2}{|x-y_J|^2}R_{x-y_I}R_{x-y_J}.
+\end{equation}
+The symbol $I_n$ denotes the identity matrix. For any retained subfamily of $\succeq Q$
+representatives, the uniform probability gives any ball of radius $r=h^t\ge D_x$ mass $\preceq
+h^{g(t)}$.
+\end{lemma}
+\begin{proof}
+The assertion about the uniform probability follows from \eqref{e5} by covering the ball at scale
+$D_x$. Indeed the resulting count is $\preceq Qh^{g(t)}$, and a ball of radius $D_x$ meets
+boundedly many grid cubes.
+
+Put $H_I(x)=(A/N_Y)\sum_{y\in I} b_y e^{i\Phi(x,y)/h}$. There are $\preceq A$ parents. For $I$ and
+any child $J'\subset I$ at scale $S$, \eqref{e5} gives
+\[
+ \frac{A}{N_Y}\sum_{y\in I}|b_y|\preceq1,\qquad
+ \frac{A}{N_Y}\sum_{y\in J'}|b_y|\preceq M_b^{-1}.
+\] The sum of $|H_I(x)|$ over rows and parents is $\succeq A N_X$. Keeping entries above a
+sufficiently small subpower threshold, then rows with a sufficiently large subpower fraction of $A$
+entries, leaves $\succeq N_X$ rows with $\succeq A$ entries each. Explicitly if the initial upper
+losses and inverse lower loss are at most $D\to\infty$, threshold $D^{-6}$ costs at most $D^{-4} A
+N_X$, and deleting rows with fewer than $D^{-6} A$ selected entries costs at most $D^{-4} A N_X$.
+
+Since $p>0$, $f(t),g(t)\ge c t$ for some $c>0$ on a fixed initial interval. A ball of radius $h^t$
+for sufficiently small fixed $0<t<a$ meets $\preceq A h^{ct}$ occupied parents. Thus one may
+exclude close parent pairs at a radius $\succeq1$ while losing less than half the selected pairs
+per retained row. For instance take $t=t_h\downarrow0$ slowly enough that $h^{ct_h}$ beats all the
+subpower losses in this count and $R=o(h^{t_h})$. Averaging over the $\preceq A^2$ pairs gives
+fixed $I,J$ with $\succeq N_X$ common rows and the required separation.
+
+Discard $D_x$-cubes of population below $\eta_h N_X/Q$, with $\eta_h\succeq1$ small enough to lose
+less than half these common rows using the bound $\preceq Q$ on the cube count. A $D'_x$-ball holds
+$\preceq N_X/(QW)$ points. Take a maximal $D'_x$-separated set of the remaining common rows, of
+size $\succeq QW$. On removing the central phase from $H_I$ its derivative is $\preceq R/h$,
+likewise for $J$. Therefore $|H_I|,|H_J|\succeq1$ on disjoint balls of radius $\eta'_h D'_x$ about
+these rows for a sufficiently small common $\eta'_h\succeq1$.
+
+Center a nonnegative smooth bump of scale $D_x$ at one selected row in each of their $D_x$-cubes,
+equal to one on a fixed enlargement containing the small balls of that cube. The integrals of $|H_I
+H_J|^2$ against these bumps sum to at least, up to subpower losses,
+\begin{equation}\label{e14}
+                 QW(D'_x)^n= Q D_x^n/M_b .
+\end{equation}
+On one bump centered at $x$ the phase in the expansion is
+$\Psi=\Phi(\cdot,y_1)-\Phi(\cdot,y_3)+\Phi(\cdot,y_2)-\Phi(\cdot,y_4)$
+with $y_1,y_3\in I$ and $y_2,y_4\in J$. Every positive-order output derivative is $O_j(R)$. In the
+variable $(\cdot-x)/D_x$, derivatives of $\Psi/h$ of order $j\ge2$ are $O_j(D_x^j R/h)=O_j(1)$.
+Removing its affine part and integrating by parts bounds the integral per quadruple by
+\[
+             C_N D_x^n(1+|\nabla\Psi(x)|/S)^{-N}.
+\]
+There is no dependence of the derivative order on $h$. Given the first three inputs, the normalized
+mass of fourth inputs with $|\nabla\Psi(x)|\le B S$ is $\preceq B^n/M_b$ for $B\ge1$, by the phase
+gradient identity following \eqref{e6} and the $S$-cell mass bound $\preceq1/M_b$. Summing dyadic
+shells with any fixed $N>n+2$ gives a per-bump upper bound $\preceq D_x^n/M_b$. In detail, write
+$\mathcal T_x(B)$ for the absolute contribution of quadruples with $|\nabla\Psi(x)|>BS$ on one
+bump. Summing the other three absolute masses gives
+\[
+ \mathcal T_x(B)\preceq \frac{D_x^n}{M_b}\sum_{j\ge0}(2^jB)^{n-N}
+ \lesssim \frac{D_x^n}{M_b}B^{n-N}.
+\] Choose $B\ge1,\ B\preceq1$ large enough that the total tail is below half \eqref{e14}. Thus
+$\succeq Q$ bumps have absolute contribution from $|\nabla\Psi(x)|\le BS$ of size $\succeq
+D_x^n/M_b$, by the upper bound and averaging.
+
+Now $\partial_y\nabla_x\Phi=-w |x-y|^{-2}R_{x-y}$. Replacing inputs by their $S$-centers costs
+$O(S)$ in the gradient. Taylor expansion in each parent costs $O(R^2)\le O(S)$. Write
+$L_I=-w|x-y_I|^{-2}R_{x-y_I}$ and define $L_J$ in the same way. The linearized gradient is
+$R(L_I(u-u')+L_J(v-v'))$. Since $L_I^{-1}L_J=\Lambda_x$, division by $R$ and left multiplication by
+$L_I^{-1}$ give
+\begin{equation}\label{e15}
+               |u+\Lambda_x v-u'-\Lambda_x v'|\lesssim (B+1)s.
+\end{equation}
+This order of the matrices is essential. The contribution of each cell quadruple is $\preceq D_x^n
+M_b^{-4}$. Comparison with the lower bound gives $\succeq M_b^3$ center quadruples per such bump.
+Each first pair has $\preceq M_b$ partners by spacing and bounded invertibility. Among the $\preceq
+M_b^2$ pairs there must be $\succeq M_b^2$ with $\succeq M_b$ partners, using a common threshold
+below half the lower count divided by the upper pair count. Keep those edges. In a maximal list of
+sums separated by more than twice the tolerance in \eqref{e15}, the partner sets are disjoint
+subsets of the same pair space. The list thus has size $\preceq M_b$. Subdivision at $s$ costs only
+$O((1+B)^n)$.
+\end{proof}
+
+\section{A common input set and its projections}\label{sec4}
+
+\subsection{Dense graphs}\label{sec4.1}
+
+The following argument adapts the graph step in O'Regan--Shmerkin--Wang \cite[Section~5, especially
+Lemma~5.1]{OSW}, where the dense-subset comparison is attributed to Bourgain. We need the same
+input set for many parameters, and the matrices need not commute.
+\begin{lemma}\label{common}
+There exist $U_0\subset U$ of size $\asymp_* M_b$, a pivot $x_0$ and a family of $\succeq Q$
+representatives such that for every member
+\begin{equation}\label{e16}
+ Z_x=\Lambda_x\Lambda_{x_0}^{-1},\qquad
+ N_s(U_0-U_0)+N_s(U_0-Z_x U_0)\preceq M_b.
+\end{equation}
+All parameter counts are on representatives, including multiplicities.
+\end{lemma}
+\begin{proof}
+Abbreviate $M=M_b$. Let $K\to\infty,\ K\preceq1$ be chosen so $|U|,|V|\le KM$, each graph has at
+least $M^2/K$ edges, and its sums admit a cover by $KM$ balls of radius $s$. Edges appearing with
+probability less than $K^{-4}$ under the uniform parameter law contribute at most $K^{-2}M^2$ in
+expectation. Take a pivot with at least $M^2/(2K)$ popular edges. In its popular graph delete rows
+of degree below $M/K^3$, leaving at least $M^2/(3K)$ edges.
+
+Call ordered row pairs bad if they have fewer than $M/K^{40}$ common neighbors. Summing bad-pair
+counts over column neighborhoods gives at most $M^3/K^{38}$. At least $M/(4K^2)$ columns have
+degree at least $M/K^3$, by the edge bound and maximum degree $KM$. The average number of bad pairs
+in these neighborhoods is at most $4M^2/K^{36}$. One such neighborhood $U_1$ has at most
+$M^2/K^{30}$ bad pairs. Remove the rows with more than $M/K^{10}$ bad partners in $U_1$, losing at
+most $M/K^{20}$ rows. This gives $U_0$, of size at least $M/K^4$. Take $V_0$ to consist of columns
+with at least $M/K^9$ neighbors in $U_1$. Of at least $M^2/K^6$ edges leaving $U_1$, at most
+$M^2/K^{19}+M^2/K^8$ are lost. Thus $\succeq M^2$ popular edges remain and $|V_0|\succeq M$.
+
+For each $u\in U_0,v\in V_0$ there are at least $M^2/(2K^{49})$ walks $u,v_1,u_1,v$ in the pivot
+graph, since $\ge M/(2K^9)$ neighbors of $v$ are good partners of $u$. The intermediate column need
+not belong to $V_0$. Writing $\Lambda_0=\Lambda_{x_0}$, the walk gives
+\[
+ u+\Lambda_0 v=(u+\Lambda_0 v_1)-(u_1+\Lambda_0 v_1)+(u_1+\Lambda_0 v).
+\] In a maximal $s$-separated list of outputs fix one witness pair for each. A triple of covering
+balls permits $O(1)$ separated outputs and, given the witness, $O(1)$ possibilities for the
+intermediate vertices by the first and third balls. Dividing triple count by walk count gives
+$N_s(U_0+\Lambda_{x_0}V_0)\preceq M$. The covering form of Ruzsa's triangle inequality (justified
+below) through $-\Lambda_{x_0}V_0$ gives the first bound in \eqref{e16}.
+
+By popularity the expected number of edges on $U_0\times V_0$ is $\succeq M^2$. A subpower fraction
+of parameters has $\succeq M^2$ such edges. For each such parameter, $u,v\in U_0$ and each retained
+edge $(a',b')$, use
+\[
+ u-Z_x v=(a'+\Lambda_x b')-(a'-u)-Z_x(\Lambda_{x_0}b'+v).
+\]
+Three cover balls again give $O(1)$ separated outputs and then $O(1)$ edges for a fixed witness.
+This proves \eqref{e16}, since $Z_x\Lambda_{x_0}=\Lambda_x$.
+\end{proof}
+
+\subsection{Covering facts}\label{sec4.2}
+
+For any fixed number of summands from $U_0,Z_x U_0$, with either sign and independently prescribed
+parameters, the $s$-cover of their sum is $\preceq M_b$. For completeness, round each set
+separately to the $s$-grid. Counts of rounded sums and true $s$-covers are comparable up to
+constants for a fixed number of summands. The finite triangle inequality
+$|A-C||B|\le|A-B||B-C|$ follows by fixing one witness for each difference and inserting all $b\in
+B$. For $C$ the union of the finitely many unsigned sets including $U_0$, \eqref{e16} gives
+$|U_0-C|\preceq |U_0|$ after rounding. Choose nonempty $A\subset U_0$ minimizing
+$\gamma=|A-C|/|A|$. Then $|A-C+F|\le\gamma|A+F|$ for any finite $F$. Indeed add translates $A+z$ in
+order. Let $E\subset A$ consist of all points whose translates by $z$ are already present. Then
+$E-C+z$ is already covered in the enlarged union, so the newly covered part has size at most
+$|A-C|-|E-C|\le\gamma(|A|-|E|)$. Iteration gives $|A-jC|\le\gamma^j|A|$, hence $|jC|\le\gamma^j|A|$
+for fixed $j\ge1$. Use the triangle inequality through $-C$ to bound $|jC-lC|$ by
+$|(j+1)C|\,|(l+1)C|/|C|$. This proves the assertion.
+\begin{lemma}[Projection at a coarser scale]\label{project}
+Let $P$ be an orthogonal projection onto an $m$-space $E$. Let $s\le r\le1$. Suppose $A_x$ on $E$
+satisfies $\|P Z_x-A_xP\|\lesssim r$. Write $V=P U_0$. Uniformly,
+\begin{equation}\label{e17}
+           N_r(V+V)+N_r(V+A_x V)\preceq N_r(V).
+\end{equation}
+\end{lemma}
+\begin{proof}
+
+Choose a fiber $F\subset U_0$ over an $r$-ball with $|F|\ge |U_0|/N_r(V)$. In a maximal $C
+r$-separated list in $V+A_x V$, with $C$ sufficiently large, fix one witness $u,v\in U_0$ for each
+output. The sets $u+Z_xv+F$ are separated by more than $2s$ because their projections lie within a
+common $O(r)$ error of the outputs translated by the fiber center. Each costs $\gtrsim |F|$ balls
+at $s$ by spacing. Their union costs $\preceq M_b$ by the preceding paragraph. If the list has
+length $L_r$, we have
+\[
+ L_r\,\frac{|U_0|}{N_r(V)}\le L_r|F|\preceq M_b\asymp_*|U_0|.
+\]
+Maximality followed by bounded subdivision gives the desired bound. For $V+V$ use the identity in
+place of $Z_x$. This argument accounts for both fiber multiplicities and the change of resolution.
+\end{proof}
+
+\section{Inversion and the dimension of the active subspace}\label{sec5}
+
+\subsection{The geometry of the matrices}\label{sec5.1}
+
+Set $v=y_I-y_J,\ e_v=v/|v|$, and
+\[
+ t_x=|v|R_v\left(\frac{x-y_J}{|x-y_J|^2}-\frac{v}{|v|^2}\right)
+     = e_v+|v|R_v\frac{x-y_J}{|x-y_J|^2}.
+\]
+Then
+\begin{equation}\label{e18}
+ \begin{split}
+ |t_x|&=|x-y_I|/|x-y_J|,\qquad
+ |t_x-t_{x'}|=\frac{|v|\,|x-x'|}{|x-y_J|\,|x'-y_J|},\\
+ \Lambda_x&=|t_x|^2 R_{t_x}R_v,\qquad
+ Z_x=\frac{|t_x|^2}{|t_{x_0}|^2}R_{t_x}R_{t_{x_0}}.
+ \end{split}
+\end{equation}
+For the reflection identity put $z=x-y_J$ and $T=z/|z|^2-v/|v|^2$. On the span of $v,z$,
+$R_{z-v}R_z=R_vR_T$. For example orient this two-plane and identify it with $\mathbb C$. Both
+rotations have angle $2(\arg(z-v)-\arg z)$ modulo $2\pi$, since $T=-\overline{z-v}/(\bar z\bar v)$.
+On the orthogonal complement both are identity. The collinear case follows directly. Since
+$R_{t_x}=R_v R_T R_v$, this gives \eqref{e18}. No multiplicative structure on the ambient boundary
+is required.
+
+The $t_x$'s and pivot $t_0=t_{x_0}$ lie in a small fixed ball about $e_v$ by the patch size. The
+map $t\mapsto |t|^2R_t R_{t_0}/|t_0|^2$ on this ball is uniformly bi-Lipschitz onto its image in
+operator norm. The norm determines the radius there, and $\|R_u-R_{u'}\|=2|\sin\angle(u,u')|$
+determines angular separation in the cap. The same holds inside any subspace containing the pivot
+for vectors in that cap, also in dimension one by radius alone. In particular, from \eqref{e5} and
+\eqref{e18}, for $D_x\le r=h^\tau\le1$,
+\begin{equation}\label{e19}
+                  N_r(\{t_x\})\succeq h^{-g(\tau)}.
+\end{equation}
+Indeed the inverse Lipschitz loss is $O(1/|v|)\preceq1$, so a preimage is covered by $\preceq1$
+ordinary $r$-balls, each containing at most a $\preceq h^{g(\tau)}$ fraction of the
+representatives.
+
+\subsection{Quantitative irreducibility}\label{sec5.2}
+
+Choose a subspace $E$ containing $t_0$ and suppose the projected vectors $P t_x$, together with
+$t_0$, contain a basis of $E$ of volume $\succeq1$, with $P$ the orthogonal projection. Suppose
+also $\sup_x|(1-P)t_x|\lesssim r$ where $r=h^\lambda$ for a fixed $0<\lambda\le\ell$. We allow the
+plane and basis to vary with $h$. Define on $E$
+\[
+ B_x=\frac{|P t_x|^2}{|t_0|^2}R_{P t_x}^{E}R_{t_0}^{E}.
+\]
+The superscript indicates reflections within $E$. Replacing the vectors by their projections in
+\eqref{e18} costs $O(r)$, hence $\|PZ_x-B_x P\|\lesssim r$. We will also use this argument when the
+pivot itself is within $O(r)$ of $E$, projecting it in the formula and basis condition as well. All
+estimates still hold, since norms are bounded below. In particular the projected vectors and pivot
+remain in a common small cap. A $\rho$-cover of their projections lifts to a $C\rho$-cover of the
+original vectors for $\rho\ge r$, with a fixed $C$. Formula \eqref{e19} and bounded subdivision at
+radii $\rho\ge r$ imply
+\begin{equation}\label{e20}
+ N_\rho(\{B_x\})\succeq \rho^{-c_1}\quad(r\le\rho\le1)
+\end{equation}
+for some fixed $c_1>0$. Indeed $g(t)\ge c_1 t$ initially, and on a longer fixed interval the
+constant can be decreased by monotonicity.
+
+For every proper nonzero subspace $W\subset E$,
+\begin{equation}\label{e21}
+ \max_x \|\Pi_{W^\perp} B_x\Pi_W\|\succeq1
+\end{equation}
+uniformly, with complements here in $E$. The assertion is vacuous when $\dim E=1$. To prove it, put
+$e=P t_0/|P t_0|$, $u=P t_x/|P t_x|$, $O_u=R_u^E R_e^E$, and $D=\Pi_W$. If the maximum leakage is
+$\eta$, then $\|[D,O_u]\|\lesssim\eta$. Indeed the two off-diagonal blocks of an orthogonal map
+have equal squared Hilbert--Schmidt norms by taking traces of the diagonal block identities. The
+same bound holds for its transpose. Since
+\[
+ O_u-O_u^{\mathsf T}=4(u\cdot e)(u e^{\mathsf T}-e u^{\mathsf T})
+\]
+and $u\cdot e$ is bounded below, $D$ commutes up to $O(\eta)$ with the indicated skew maps. By the
+basis volume bound and Cramer's rule it commutes up to $\preceq\eta$ with $J_w=w e^{\mathsf T}-e
+w^{\mathsf T}$ for each unit $w\perp e$. The pivot itself contributes zero to this linear
+combination. Now
+\[
+ [D,J_w]e=Dw-\langle De,e\rangle w+\langle De,w\rangle e.
+\]
+The $e$-component is $2\langle De,w\rangle$. This gives $|\langle De,w\rangle|\preceq\eta$, then
+$\|D-\langle De,e\rangle I_E\|\preceq\eta$. A nontrivial orthogonal projection is at distance at
+least $1/2$ from every scalar. This proves \eqref{e21}.
+
+\subsection{Expansion on the projected space}\label{sec5.3}
+
+We record the consequence of He's discretized expansion theorem \cite[Theorem~3]{He} in the setting
+of Section~\ref{sec5.2}.
+\begin{lemma}\label{expand}
+Let $m=\dim E$, identify $E$ isometrically with $\mathbb R^m$, and let $V=P U_0$. If
+\begin{equation}\label{e22}
+              N_\rho(V)\succeq\rho^{-c_2}\quad(r\le\rho\le1)
+\end{equation}
+for a fixed $c_2>0$, then
+\begin{equation}\label{e23}
+                         N_r(V)\asymp_* r^{-m}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Boundedness gives the upper bound. If the lower bound fails, along a subsequence we have $N_r(V)\le
+r^{-\sigma}$ with some fixed $\sigma<m$, since $r=h^\lambda$ with $\lambda>0$ fixed. Choose
+$0<\kappa<\min(c_1,c_2)$. For these data He gives $\varepsilon>0$ depending only on
+$m,\kappa,\sigma$. Take $\mathcal B=\{B_x\}$ and scale $r$ in that theorem.
+
+The matrix set and $V$ are bounded and hence contained in their respective balls of radius
+$r^{-\varepsilon}$, giving (i) and (iv). By \eqref{e20} and \eqref{e22},
+\[
+ \min\{N_\rho(\mathcal B),N_\rho(V)\}
+     \ge r^\varepsilon\rho^{-\kappa}\qquad(\rho\ge r).
+\]
+Indeed the losses are uniform and can be absorbed into $r^{-\varepsilon}$, and above radius one
+nonemptiness suffices. This verifies (ii) and (v). For (iii), given a proper nonzero $W\subset E$,
+choose $x$ maximizing the norm in \eqref{e21} and a maximizing unit vector in $W$. Taking half that
+vector as $w$ gives
+\[
+ w\in W,\qquad |w|<1,\qquad \dist(B_xw,W)\ge r^\varepsilon
+\]
+for small $h$, uniformly in $W$. Both the matrix and the vector may depend on $W$. When $m=1$ there
+is no such $W$. Finally (vi) follows from $N_r(V)\le r^{-\sigma}\le r^{-\sigma-\varepsilon}$. The
+conclusion is
+\[
+ N_r(V+V)+\max_x N_r(V+B_x V)\ge r^{-\varepsilon}N_r(V),
+\]
+contradicting \eqref{e17}, since $r^{-\varepsilon}=h^{-\lambda\varepsilon}$ beats every subpower loss.
+\end{proof}
+
+This is an application on $E$ only. The normal space can be invariant under every ambient matrix.
+For example, in $\mathbb R^3$, if the vectors in \eqref{e18} all lie in the plane of the first two
+coordinates, each $Z_x$ preserves the third axis, even if the first two directions support a large
+family of rotations. This is why \eqref{e17} precedes the expansion step.
+
+\subsection{Integrality of the maximal slope}\label{sec5.4}
+
+\begin{proposition}\label{integer}
+The slope bound $q$ is an integer. On every large restriction, a suitable fixed interval in
+\eqref{e12} and a subsequence give a space $E$ of dimension $q$ containing the pivot vector. Its
+basis can be chosen from $t_0$ and the $t_x$ with volume $\succeq1$, and all the $t_x$ lie within
+$O(h^\beta)$ of $E$ for some fixed $\beta>0$.
+\end{proposition}
+\begin{proof}
+
+For $0\le t\le\ell$ and $\rho=h^t$, the uniform probability on $U_0$ satisfies
+\begin{equation}\label{e24}
+ \sup_z\frac{|U_0\cap B(z,\rho)|}{|U_0|}\preceq h^{f(a+t)-f(a)}.
+\end{equation}
+Count the $S$-cells in the physical ball of radius $O(R\rho)$ by \eqref{e5} at $a+t,b$, and divide
+by $|U_0|\asymp_* M_b$. The numerator is at most $h^{-f(b)+f(a+t)-o(1)}$. In particular if
+\begin{equation}\label{e25}
+        f(a+t)-f(a)\ge c_3 t\qquad(0\le t\le\ell),
+\end{equation}
+then for any $m$-plane $E$
+\begin{equation}\label{e26}
+                 N_\rho(PU_0)\succeq\rho^{-(c_3-n+m)}.
+\end{equation}
+The preimage of a projected ball in the bounded set costs $O(\rho^{-(n-m)})$ ordinary balls. On the other hand
+\begin{equation}\label{e27}
+            N_\rho(PU_0)\preceq h^{-[f(a+t)-f(a)]}\le\rho^{-q}
+\end{equation}
+by \eqref{e5} at $a,a+t$ and the slope cap.
+
+If $p>n-k$, take $n-k<c_3<p$. For the exceptional linear case $p=k=n/2$, take $c_3=k$. Choose a
+fixed interval satisfying \eqref{e25} and \eqref{e12}. To see existence in the first case,
+$f(t)-c_3t>0$ for $0<t\le t_*$ small. Its minimum on $[u,t_*]$ occurs at $a\to0$ as $u\downarrow0$,
+since the minimum tends to zero. Take $a>0$ sufficiently small and then any sufficiently small
+positive $\ell$. The same construction works with the roles of the sides exchanged.
+
+Apply Sections~\ref{sec3}--\ref{sec4} once at scale $s=h^\ell$. Start with the pivot and take
+successive $t_x$'s maximizing distance to the span already chosen. Along a subsequence the
+logarithms of each successive maximal distance divided by $\log h$ converge in $[0,\infty]$, with
+zero distance assigned exponent $+\infty$. Stop just before the first positive limiting exponent.
+If none occurs, use the whole space. The selected vectors span an $m$-plane $E$ with basis volume
+$\succeq1$, and all $t_x$'s lie within $O(h^\beta)$ of it for some fixed $\beta>0$. Take $\beta=1$
+in full dimension.
+
+Necessarily $m\ge k$. If $m\le k-1$, take fixed $0<t<\min(\ell,\beta)$ so small that $g(t)>(k-1)t$,
+using \eqref{e10}. Covering near $E$ would give $N_{h^t}(\{t_x\})\lesssim h^{-mt}$, contrary to
+\eqref{e19}. Now take $r=h^\lambda$ with $0<\lambda<\min(\ell,\beta)$. In particular the error
+$O(h^\beta)$ is $O(r)$ and $s\le r$. If $m>q$, then $c_3-n+m>0$, including in the exceptional
+linear case. Equations \eqref{e26} and \eqref{e23} contradict \eqref{e27}. We conclude
+\begin{equation}\label{e28}
+                         m=k=q\quad\hbox{is an integer}.
+\end{equation}
+To summarize the order of choices, we extract the graphs at $s$, find $E$ and $\beta$ on a
+subsequence, and only then choose $r$. If the projected size is deficient, choose $\kappa,\sigma$
+and finally the $\varepsilon$ supplied by He. The same graphs underlie \eqref{e17} throughout. No
+comparison of $\beta$ with an expansion exponent is required.
+\end{proof}
+
+\section{A common round subsphere}\label{sec6}
+
+The passage from a subspace in the inverted coordinates to a common sphere replaces the circle
+construction in \cite[Section~7, ending with (20)]{three}. A sphere determined by the output points
+initially need meet only one input cell. To bring the two sides onto the same sphere, we will use
+uniqueness from $k+2$ well-separated affine witnesses.
+
+For $k=n$ take the full space throughout this section. Suppose $k<n$. Proposition~\ref{integer}
+applies on \emph{every} large restriction, with subsequences allowed. In this section distances to
+round spheres can be measured by chordal distance on the unit sphere. The inverse image of $E$
+under $x\mapsto t_x$, completed on the conformal sphere, is a round $k$-sphere $\Sigma$. In
+Euclidean terminology it may be a plane. It contains $y_I,y_J$, mapped to zero and infinity. This
+follows by translation, inversion and similarity, or directly by substituting in the linear
+equations for $E$. On the output patch, the distance in $t$-coordinates from the inversion center
+$e_v$ is $\asymp |v|\succeq1$. Moving $t_x$ by $O(h^\beta)$ to $E$ therefore costs $O(h^\beta/|v|)$
+in $x$. Indeed the inverse is $t\mapsto y_J+|v|R_v(t-e_v)/|t-e_v|^2$, whose derivative along this
+short displacement is $O(1/|v|)$. Each representative accounts for $\succeq N_X/Q$ points at
+distance $O(D_x)$ from it. We have proved the following fact, on a subsequence.
+
+\begin{quote}\itshape A round $k$-sphere is within $h^\alpha$ of $\succeq N_X$ rows and of at least
+one actual column, for some fixed $\alpha>0$.\end{quote}
+
+Here one may decrease $\alpha$ to absorb fixed factors, the input displacement $O(R)$ and the
+subpower inverse separation. Its spherical Euclidean radius is bounded below since it meets both
+separated patches up to vanishing error.
+
+Apply the row selection rule of Section~\ref{sec3.1} before using the fact. Keep those rows close
+to the resulting $\Sigma$. This retains \eqref{e11}. Apply the selection rule to columns. We claim
+that for some fixed $\alpha'>0$ a subsequence has $\succeq N_Y$ aligned columns within
+$h^{\alpha'}$ of this same $\Sigma$. Otherwise for each positive integer $j$, the near fraction at
+$h^{1/j}$ is eventually at most $h^{c_j}$ for some $c_j>0$. Indeed if the logarithmic loss had
+liminf zero, that subsequence would suffice. By choosing $j=j(h)\to\infty$ slowly, one could retain
+$\succeq N_Y$ aligned columns at distance at least $h^{1/j(h)}\succeq1$. Apply the fact to this
+large restriction. It produces another sphere $\Sigma'$ passing within a fixed power of a far
+column, with $\succeq N_X$ rows within fixed powers of both spheres.
+
+Here is why that is impossible. On $S^n\subset\mathbb R^{n+1}$ any $\succeq N_X$ rows contain $k+2$
+points whose $k+1$ differences from the first have volume $\succeq1$. Otherwise greedy affine
+spanning, as in Section~\ref{sec5.4}, puts them on a subsequence within $h^\gamma$ of an affine
+$k$-plane for some fixed $\gamma>0$. For $0<t<\gamma/2$ this tube on the unit sphere can be covered
+by $O(h^{-(k-1)t})$ balls of radius $h^t$. Indeed in coordinates parallel and perpendicular to the
+plane the perpendicular coordinate is fixed to $O(h^\gamma)$, and the parallel radius squared to
+$O(h^\gamma)$. Its radius varies by $O(h^{\gamma/2})$ even at tangency. The claim follows by
+covering a sphere of dimension $k-1$ and bounded radius, allowing radius zero. This contradicts
+\eqref{e5} with point counts, since $g(t)>(k-1)t$ for sufficiently small $t$. Stereographic
+coordinates and spherical distances are uniformly comparable on the patches.
+
+Write the two spheres as sections by affine $(k+1)$-planes. The $k+1$ differences are within
+$O(h^{\gamma_1})$ of both direction spaces for some $\gamma_1>0$. Their smallest singular value is
+$\succeq1$ by the volume bound and bounded diameters. Hence both direction projectors differ from
+the projector onto their span by $\preceq h^{\gamma_1}$. One common approximate point gives the
+same bound for the normal offsets. Points of one sphere are thus within a fixed power of the other,
+by the preceding parallel-radius calculation, contradicting the far column. This proves the claim.
+Keep the near columns using their alignment.
+
+Choose a pole on $\Sigma$ a uniformly positive distance from both patches. Such a pole exists by
+the radius lower bound and the initial choice of sufficiently small patches, for instance using
+three equally spaced points on a great circle of $\Sigma$ in its affine span. Rotate the sphere and
+project from that pole, then use a Euclidean isometry. The charts are uniformly bi-Lipschitz on the
+patches, which remain small relative to their separation. The chord formula
+$2|x-y|/(\sqrt{1+|x|^2}\sqrt{1+|y|^2})$
+changes the logarithmic phase only by separate terms absorbed in the weights. Thus from now on we
+have a large restriction with
+\begin{equation}\label{e29}
+  E=\mathbb R^k\times\{0\},\quad P=\Pi_E,\quad P^\perp=I_n-P,\qquad
+           |P^\perp x|,\ |P^\perp y|\le h^{\alpha_0}
+\end{equation}
+for some fixed $\alpha_0>0$. This includes $k=n$ with any $\alpha_0\le1$.
+
+\section{Continuation above half dimension}\label{sec7}
+
+First record what can be repeated after \eqref{e29}. At \emph{any fixed} admissible interval in
+\eqref{e12} with $\ell<\alpha_0$, redo the moment and graph argument on the current sets. In
+\eqref{e18} the parent centers are within $O(h^{\alpha_0}+R)$ of $E$, and $|v|\succeq1$.
+Consequently
+\begin{equation}\label{e30}
+             \sup_x |P^\perp t_x|+|P^\perp t_0|
+                  \preceq h^{\alpha_0}+R.
+\end{equation}
+We will take \emph{strict} $\ell<a$ hereafter, so \eqref{e30} is $o(s)$. This follows directly by
+comparing $v/|v|$ with its projection and using the displayed formula for $t_x$. In full dimension
+there is no error. The vectors $P t_x$ have a basis of volume $\succeq1$ in $E$. Otherwise the
+greedy argument and \eqref{e30} give a fixed-power tube about a space of dimension at most $k-1$,
+contrary to \eqref{e19} for sufficiently small $t$. Thus \eqref{e20}--\eqref{e23} apply at $r=s$
+whenever \eqref{e22} holds. The basis can also be started with $P t_0$.
+
+Suppose $k=q>n/2$. Fix $n-k<c_3<p$. On every such interval satisfying \eqref{e25}, \eqref{e26}
+gives \eqref{e22}. Equations \eqref{e23} and \eqref{e27} at $s$ force
+\begin{equation}\label{e31}
+                f(a+\ell)-f(a)=k\ell .
+\end{equation}
+The upper bound on slopes gives linearity throughout that interval. The same reasoning is available
+for every fixed interval, since its conclusion is about the fixed path. No uniformity in families
+of vanishing step lengths is needed.
+
+Take an arbitrarily small start $a>0$ supplied by the minimum construction in Section~\ref{sec5.4}
+and a short admissible interval. Once linearity of slope $k$ holds from $a$ to $b_0>a$, it
+continues to one. Indeed take the supremum $b_*$ of such endpoints, included by continuity. If
+$b_*<1$, start a distance $u>0$ to its left and take length $\ell=(1+\gamma)u$ with
+$0<\gamma<k/c_3-1$. For small $u$ this meets all strict scale requirements. On the first $u$ the
+slope is $k$, and monotonicity alone gives \eqref{e25} for the rest because $ku>c_3\ell$. Equation
+\eqref{e31} extends linearity beyond $b_*$, impossible. Thus $f'_-(1)=k$, so $p=n-k$ by
+Section~\ref{sec2.4}, contradicting $p>n-k$.
+
+It follows that $q=n/2$, and by \eqref{e28} this is integral. In particular this settles every even
+$d\ge4$. The only remaining case is
+\begin{equation}\label{e32}
+               n=2k,\qquad f(t)=g(t)=kt,\qquad N_X=N_Y=h^{-k}.
+\end{equation}
+\section{Tangential growth and cancellation of the normal actions}\label{sec8}
+
+Assume $k\ge2$ for the reflection argument. The selection in Section~\ref{sec8.3} will also be used
+for $k=1$. A $k$-plane of normal increments has exactly the same dimension as one of tangential
+increments. Thus \eqref{e26} alone has zero exponent. The following step uses a normal diameter
+bound at the intermediate scale $R s^{1/2}$ to obtain a bound at $Rs$ after selection. Overlapping
+intervals then transmit the estimate to finer scales.
+
+Fix $0<\ell<\min(\alpha_0/8,1/16)$, $a>\ell$, $a+2\ell\le1$, with the notation of \eqref{e12}.
+Suppose in each occupied input $R$-cube the normal coordinates have diameter $\lesssim R s^{1/2}$.
+This premise concerns the points before the paired moment, and holds on every further restriction.
+
+Take $U_0$ from \eqref{e16}. It has $\asymp_* s^{-k}$ points. Its normal diameter is $\lesssim
+s^{1/2}$, including the error $O(s)$ of replacing points by $S$-centers. For $\rho\ge s^{1/2}$ the
+inverse image in $U_0$ of a projected $\rho$-ball is covered by boundedly many ordinary
+$\rho$-balls. Therefore \eqref{e24} gives
+\[
+ N_\rho(PU_0)\succeq\rho^{-k}\quad(s^{1/2}\le\rho\le1),\qquad
+ N_\rho(PU_0)\succeq\rho^{-k/2}\quad(s\le\rho\le1).
+\]
+For the second bound use monotonicity below $s^{1/2}$, where $s^{-k/2}\ge\rho^{-k/2}$.
+Section~\ref{sec7} and \eqref{e23} at $r=s$ give
+\begin{equation}\label{e33}
+                         N_s(PU_0)\asymp_*s^{-k}.
+\end{equation}
+By \eqref{e30}, after $O(s)$ perturbations in operator norm the matrices $Z_x$ have the exact form
+\begin{equation}\label{e34}
+ \begin{gathered}  \widetilde Z_x=c_x
+     \begin{pmatrix}R_{u_x}^E R_e^E&0\\0&I_{E^\perp}\end{pmatrix},
+ \qquad c_x=|P t_x|^2/|P t_0|^2,\\
+ u_x=P t_x/|P t_x|,\quad e=P t_0/|P t_0|.       \end{gathered}
+\end{equation}
+For bounded sets and any fixed number of summands the coverings at $s$ change by bounded factors.
+Each $c_x\asymp1$. The directions lie in a common small cap.
+
+\subsection{Choosing matrices with nearly equal dilations}\label{sec8.1}
+
+By \eqref{e19}, \eqref{e30} and \eqref{e32} the $P t_x$'s have $s$-covering number $\succeq
+s^{-k}$. Take an $s$-separated list of that order. Divide the bounded interval of $c_x$'s into
+$O(s^{-1})$ subintervals of length at most $s$. One bin contains $\succeq s^{-(k-1)}$ vectors.
+Their directions have $s$-covering number at least this large up to fixed factors, since the radii
+vary by $O(s)$.
+
+Choose $k$ directions $u_1,\ldots,u_k$ from this one bin with
+\begin{equation}\label{e35}
+                        |\det(u_1,\ldots,u_k)|\succeq1.
+\end{equation}
+Indeed if greedy spanning failed, a subsequence would lie within $h^\gamma$ of a hyperplane for
+some fixed $\gamma>0$. On the unit sphere in $E$ that tube costs at most $C(s+h^\gamma)s^{-(k-1)}$
+balls of radius $s$. This follows by covering the equatorial $(k-2)$-sphere in $O(s^{-(k-2)})$
+balls and the last coordinate by $O(1+h^\gamma/s)$ intervals. This contradicts the lower bound,
+also for $k=2$.
+
+Replace the selected dilations by $c_1$, at cost $O(s)$. Subtraction of the first matrix from the
+others now gives maps with zero normal block and tangential block
+\begin{equation}\label{e36}
+                   A_i=c_1(R_{u_i}^E-R_{u_1}^E)R_e^E,\quad 2\le i\le k.
+\end{equation}
+Define $\mathcal A:E^{k-1}\to E$ by
+\[
+ \mathcal A(z_2,\ldots,z_k)=\sum_{i=2}^k A_i z_i .
+\] Its least row singular value is $\succeq1$. In fact on $\operatorname{span}(u_i,u_1)$ the
+difference of the two reflections has both singular values $2|\sin\angle(u_i,u_1)|$, and on the
+complement it vanishes. More explicitly, for $L_i=\operatorname{span}(u_i,u_1)$ the common right
+reflection drops out and
+\[
+ A_iA_i^{\mathsf T}=4c_1^2\sin^2\angle(u_i,u_1)\,\Pi_{L_i}.
+\]
+These sines are $\succeq1$ by \eqref{e35}. Hence $\sum_i |A_i^{\mathsf T}z|^2$ controls, up to
+subpower losses, the sum of the squared inner products of $z$ with all $u_j$. The latter is
+$\succeq |z|^2$ by \eqref{e35}. This proves the assertion, including when there is just one
+difference.
+
+\subsection{The normal covering number}\label{sec8.2}
+
+Put $V=P U_0$ and $T=\sum_{i=2}^k A_i V\subset E$. We claim
+\begin{equation}\label{e37}
+              N_s(T)\succeq s^{-k},\qquad N_s(P^\perp U_0)\preceq1.
+\end{equation}
+For the first bound take an $s$-separated subset of $V$ of size $\succeq s^{-k}$. Its Cartesian
+power with $k-1$ factors is $s$-separated in a bounded subset of dimension $D=k(k-1)$. A preimage
+of an $s$-ball under $\mathcal A$ meets at most $\preceq s^{-(D-k)}$ of these points. In singular
+coordinates the $k$ transverse widths are $\preceq s$ and the remaining widths bounded. Divide the
+counts. In particular we use a product of independent inputs here.
+
+For the second bound $N_s(U_0+T)\preceq s^{-k}$ by Section~\ref{sec4.2}. Indeed each $A_i P u$,
+viewed in the ambient space, differs by $O(s)$ from $(Z_i-Z_1)u$, where $Z_j$ is the original
+matrix at the representative giving $u_j$. Independent copies of $U_0$ in the two terms only
+enlarge the sumset. On the other hand, choose one witness in $U_0$ above each point of a
+$4s$-separated list of normal projections. Their translates of $T$ cost disjoint $s$-covers in the
+normal coordinate and each costs $\succeq s^{-k}$ balls. This proves \eqref{e37}. In particular one
+parallel affine $k$-plane has an $O(s)$-neighborhood meeting $\succeq M_b$ members of $U_0$. The
+coincidence of the normal dilations in \eqref{e36} is crucial for this conclusion.
+
+\subsection{From one parent to all selected parents}\label{sec8.3}
+\begin{lemma}[Selection in the parent cubes]
+Suppose the following local conclusion is available on every large restriction satisfying the
+current geometric conditions, with a prescribed collection of allowed planes and normalized tube
+radius $C s^\nu$, $0<\nu\le1$. In at least one parent a tube of that radius about an allowed plane
+meets $\succeq M_b$ occupied normalized child centers. First align the columns. In each occupied
+$R$-cube of this aligned set select a plane maximizing the number of actual points within $C'R
+s^\nu$, with $C'$ enlarged for the $S$-cell diameter. Retaining the points of each cube in its
+selected tube still gives \eqref{e11}.
+\end{lemma}
+\begin{proof}
+Let $m_I$ be the maxima on the aligned sets. If $\sum_I m_I\not\succeq N_Y$, pass to a subsequence
+where it is at most $h^\eta N_Y$ for some $\eta>0$. Delete parents with $m_I\ge h^{\eta/2}N_Y/A$.
+There are at most $h^{\eta/2}A$ of them, each with $\preceq N_Y/A$ points. Also delete whole
+surviving $S$-cells containing fewer than $h^{\eta/4}N_Y/(A M_b)$ points, losing at most $\preceq
+h^{\eta/4}N_Y$ by \eqref{e5}. These deletions preserve \eqref{e11} by the triangle inequality. The
+local conclusion on this remainder gives in one parent $\succeq M_b$ distinct centers in a single
+tube. The corresponding cells were retained whole by nesting. They supply $\succeq h^{\eta/4}N_Y/A$
+original points in an allowed enlarged tube, exceeding $h^{\eta/2}N_Y/A$, impossible. Thus $\sum_I
+m_I\succeq N_Y$, and alignment guarantees \eqref{e11} on taking the maximizing tubes on the aligned
+sets \emph{before} these hypothetical deletions. Subsequent restrictions preserve all earlier
+inclusions. For rows use the conjugate transpose.
+\end{proof}
+
+For $k\ge2$ we take all affine planes parallel to $E$ and $\nu=1$. We may therefore retain a large
+restriction with normal diameter $O(Rs)$ in each $R$-cube, by \eqref{e37}. Let $\theta=\ell/16$,
+$a_*=1/2-\theta$. Start at $a=2\ell$, where \eqref{e29} supplies the premise $O(Rs^{1/2})$. Step by
+$\ell/4$, shortening the last step to land at $a_*$. All intervals meet the scale conditions. Each
+next parent lies in a previous one and has normal diameter $O(R_{\rm prev}s)=O(R_{\rm
+next}s^{3/4})$. This renews the premise. There are finitely many steps independent of $h$. Do this
+for both sides, so that \eqref{e11} holds and, writing $R=h^{1/2-\theta}$, we have in every final
+cube on either side
+\begin{equation}\label{e38}
+                  |P^\perp(z-z')|\lesssim R h^{\ell/4}.
+\end{equation}
+Only finitely many selections are made after fixing $\alpha_0,\ell$. At each one a further fixed
+power of a subpower loss is still subpower, even though the number of selections may depend on the
+sequence. The exponent in \eqref{e38} has been weakened to cover the line case as well.
+
+\section{The final oscillatory estimate}\label{sec9}
+
+Use \eqref{e29}, \eqref{e32}, \eqref{e38} on a large restriction. Write
+\[
+ S_*=h/R=h^{1/2+\theta},\qquad W_*=S_* h^\theta,\qquad S_*/R=h^{2\theta}.
+\]
+The normal width in \eqref{e38} is $o(S_*)$. In a pair of final cubes choose base points $x_0,y_0$
+of the sets and put $t=P(x-x_0),\ u=P(y-y_0)$. The mixed Hessian at $v=x-y$ is
+\[
+                 w\left(2vv^{\mathsf T}/|v|^4-I_n/|v|^2\right).
+\]
+Its compression $C_{IJ}$ to $E$ at $v=x_0-y_0$ is uniformly invertible. On the orthogonal
+complement of $Pv$ in $E$ the map acts by $-w/|v|^2$ and its eigenvalue along $Pv$ is
+$w(|Pv|^2-|P^\perp v|^2)/|v|^4$. Here $|v|\asymp1$ and $|P^\perp v|=O(h^{\alpha_0})$. Integrating
+the mixed Hessian on the rectangle of increments gives
+\[
+ \Phi(x,y)-\Phi(x,y_0)-\Phi(x_0,y)+\Phi(x_0,y_0)
+    =t^{\mathsf T}C_{IJ}u+O(R^2h^{\ell/4}+R^3).
+\]
+After division by $h$ the two error powers are $\ell/4-2\theta=2\theta$ and $1/2-3\theta>\theta$.
+Absorb the separate phases into the weights for this pair of cubes. We sum absolute estimates over
+pairs.
+
+Let $n_i$ count points of side $i$ in its cube, and $m_i$ be the maximal number in that cube with
+tangential projections in a ball of radius $C S_*$, for a fixed sufficiently large $C$. Since
+$Rh^{\ell/4}=h^{1/2+3\theta}$, the points counted by $m_i$ lie in an ordinary ball of radius
+$O(S_*)$. Equations \eqref{e5}, \eqref{e32}, \eqref{e38} give
+\[
+       n_i\preceq N_i R^k,\qquad m_i\preceq N_i S_*^k.
+\]
+There are $\preceq R^{-2k}$ cube pairs. With adjusted coefficients set $H(t)=\sum_y b_y
+e^{it^{\mathsf T}C_{IJ}u_y/h}$. A fixed compactly supported smooth nonnegative cutoff $\chi_1$ at
+least one on the enlarged tangential domain after division by $R$ gives
+\[
+ \int \chi_1(t/R)|H(t)|^2\,dt
+  = R^k\sum_{y,y'}b_y\overline{b_{y'}}
+       \widehat{\chi_1}(-C_{IJ}(u_y-u_{y'})/S_*)
+     \lesssim R^k n_Y m_Y .
+\]
+Use the convention $e^{-iv\cdot\xi}$ in the transform. Decay of order $k+2$ suffices by covering
+annuli in $E$. Since $\|\nabla H\|_\infty\lesssim n_Y/S_*$, replacing each sample by its average on
+a ball of radius $W_*$ costs $O(n_X n_Y h^\theta)$. The weighted sum of normalized ball indicators
+has $L^1$ norm at most $n_X$ and $L^\infty$ norm $O(m_X/W_*^k)$. Cauchy--Schwarz bounds the
+averaged sum by
+\[
+ C\sqrt{n_X m_X W_*^{-k} R^k n_Y m_Y}
+       \preceq N_XN_Y R^{3k/2} S_*^k W_*^{-k/2}.
+\]
+Sum the errors using $\sum_{I,J} n_X(I)n_Y(J)=|X||Y|$. After division by the reference product the result is
+\begin{equation}\label{e39}
+ \frac{1}{N_XN_Y}\left|\sum_{x,y}a_x b_y e^{i\Phi(x,y)/h}\right|\preceq h^\theta+
+       \left(\frac{S_*}{\sqrt{R W_*}}\right)^k
+       = h^\theta+h^{k\theta/2}.
+\end{equation}
+Put $\delta=\min(\theta,k\theta/2)>0$. The normalized sum is eventually at most $h^{2\delta/3}$,
+whereas \eqref{e11} makes it at least $h^{\delta/3}$. This contradiction proves Theorem~\ref{main}
+for $d\ge4$ and reduces dimension three to establishing \eqref{e38}.
+
+\section{The line case and the immersion corollary}\label{sec10}
+
+\subsection{Boundary dimension two}\label{sec10.1}
+
+For completeness we give the one-dimensional tangential modification in $d=3$. This replaces the
+use of the planar strip lemma and the inclination estimate in \cite[Section~8, Lemma~8.1 and
+(21)]{three}. Sections~\ref{sec1}--\ref{sec7} reduce the remaining case to $n=2,\ k=1,\ f=g=t$,
+with \eqref{e29}. The equal-dilation bin in Section~\ref{sec8} need have only one direction.
+Instead, on any fixed interval as in Section~\ref{sec8}, \eqref{e18}, \eqref{e19} and \eqref{e30}
+give matrices within $O(s)$ of $c_x I_2$, with $N_s(\{c_x\})\succeq s^{-1}$. Both reflections in a
+line are $-1$. No prior local normal-width premise is needed in this case.
+
+We show that a strip of normalized width $O(s^{1/2})$ about some affine line contains $\succeq
+|U_0|$ points. Suppose to the contrary on a subsequence every such strip has fraction at most
+$s^\eta$, for some fixed $\eta>0$. Draw two independent vectors of $2m$ independent uniform entries
+in $U_0$ and form their coordinate differences. By \eqref{e24} each difference has probability
+$\preceq s^{1/4}$ to have length below $s^{1/4}$. With probability $1-O(s^3)$ some first-half
+difference has length at least that much and some second-half difference is at distance at least
+$s^{1/2}$ from its span. The first failure has probability $\preceq s^{m/4}$. Select the first
+sufficiently long difference using only the first half of the sample. Conditional on this choice
+and one endpoint of each second-half difference, the strip assumption bounds the second failure
+probability by $s^{m\eta}$. Take fixed $m>\max(20,4/\eta)$. The two chosen differences have
+determinant at least $s^{3/4}$ in modulus.
+
+For $z=(z_1,\dots,z_{2m})$ a sample from $U_0^{2m}$, consider $\sum_i \lambda_i z_i$. Use
+independent coefficients $\lambda_i$ uniform on the $s$-neighborhood of the scalars, a set of
+length $\succeq1$ in a fixed bounded interval. Given the differences and all other coefficients,
+the probability that the sum of the weighted differences has norm at most $s$ is $\preceq
+s^2/s^{3/4}$ on the good event, by the two-variable area formula. Thus some coefficient vector
+gives close-pair probability $\preceq s^{5/4}$ for two independent sums with the same fixed
+coefficients. If the probabilities of the diameter-$s$ grid cells are $p_j$, the close-pair
+probability is at least $\sum_j p_j^2\ge1/\#\{j:p_j>0\}$. This forces $s$-covering number $\succeq
+s^{-5/4}$ by bounded subdivision. This contradicts Section~\ref{sec4.2}, which gives $\preceq
+s^{-1}$ for every such fixed sum including the $O(s)$ perturbations. The strip assertion follows.
+
+Use Section~\ref{sec8.3} with these arbitrary lines, $\nu=1/2$, for both sides, starting at $2\ell$
+and taking steps of $\ell/8$, with a shortened last step to reach $a_*$. To compare consecutive
+lines, after all selections remove points in every occupied cube of nominal size $R_i$ with
+pre-removal population below $h^{\ell/32}R_i N_{\rm side}$, simultaneously on the two sides and the
+finite list of scales. By \eqref{e5} the total loss is $\preceq h^{\ell/32}N_{\rm side}$, so
+\eqref{e11} persists. A cube containing any survivor has two pre-removal witnesses separated by at
+least $R_i h^{\ell/16}$, since a ball of that radius has population $\preceq R_i h^{\ell/16}N_{\rm
+side}$. Both witnesses in a child belonged to both tilting strips. The angle between the lines
+modulo $\pi$ is $O(h^{\ell/2-\ell/8-\ell/16})=O(h^{5\ell/16})$, using the child witnesses and the
+side ratio. At the starting scale the tilt from $E$ is bounded using \eqref{e29} by
+$O(h^{\ell/2-\ell/16}+h^{\alpha_0-2\ell-\ell/16})$.
+Summation over finitely many links bounds the final inclination by $O(h^{\ell/4})$. Within each
+final cube the strip width is $O(Rh^{\ell/2})$, and the inclination adds at most $O(Rh^{\ell/4})$
+to the normal diameter. This proves \eqref{e38}, hence \eqref{e39} for $k=1$ as well. We have
+excluded a sequence of entropies approaching half the topological entropy in every fixed dimension
+$d\ge3$. This completes the proof of Theorem~\ref{main}.\hfill$\square$
+
+\subsection{Immersed totally geodesic submanifolds}\label{sec10.2}
+\begin{proof}[Proof of Corollary~\ref{sheet}]
+If $j=0$, the image is finite, and no unit-speed geodesic stays in this image. For $j\ge1$ identify
+tangent and cotangent bundles by the metrics.
+
+Suppose $\pi_*\mu(i(\Sigma))=1$. Invariance and closedness put the entire base orbit of each
+support vector in $i(\Sigma)$. Cover $\Sigma$ by finitely many compact pieces lying in embedding
+charts. On a compact nontrivial interval of time the inverse images of their images under the base
+trajectory form a finite closed cover. One contains an open interval. There the geodesic is tangent
+to the corresponding sheet. The intrinsic geodesic with those initial data exists for all time, and
+total geodesy and uniqueness continue its image through the original time, even at
+self-intersections.
+
+Thus the support lies in the compact image of the unit bundle of $\Sigma$. The flow on that image
+is a factor of the intrinsic geodesic flow. For $j=1$ the intrinsic flow is a finite union of
+circle translations and has zero entropy. For $j\ge2$ the endpoint mesh of Section~\ref{sec1.1}
+gives a spanning set of size $O_\eta(e^{(j-1)T})$ at each fixed small tolerance $\eta$ for the
+intrinsic flow. The factor inequality and the variational principle imply
+\[
+ h_{\rm KS}(\mu)\le j-1\le (d-1)/2,
+\]
+contradicting Theorem~\ref{main}. At $2j=d+1$ the second inequality is equality, so the strict improvement is essential.
+\end{proof}
+This argument alone leaves open positive partial mass on the immersed image.
+
+\section*{Scope of the finite checks}
+The companion script tests the order of the reflection and pivot products, the joint tangential
+range in rational examples, affine witnesses on spheres, and finite models of the path and covering
+identities. It also checks selected scale inequalities, bounds the logarithmic phase remainder on
+twelve rectangles by rational intervals, and tests cancellation on four finite Fourier grids. The
+proof is analytic. These calculations do not establish the semiclassical estimates, the limiting
+path laws, the expansion or iteration arguments, or the entropy bound.
+
+\begingroup
+\raggedright
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, selected the target problems, directed the investigation, and oversaw the verification and manuscript preparation. Computational proof exploration, verification scripts, and manuscript drafting were assisted by Antigravity and Codex; the authors take full responsibility for the mathematical correctness and exposition of the paper, and reviewed all proofs and statements during editing.
+\par\endgroup
+
+\begin{thebibliography}{WP2}
+\small
+\setlength{\itemsep}{4pt}
+\raggedright
+\bibitem[AN]{AN} N. Anantharaman and S. Nonnenmacher,
+\href{https://doi.org/10.5802/aif.2340}{Half-delocalization of eigenfunctions for the Laplacian on an Anosov manifold},
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{57} (2007), no.~7, 2465--2523.
+\bibitem[C]{talk} A. Cohen,
+\href{https://calendar.math.yale.edu/event/improved-entropy-bound-compact-hyperbolic-surfaces}{An improved entropy bound for compact hyperbolic surfaces},
+Yale University colloquium announcement, December 7, 2026, joint work with S. Dyatlov.
+\bibitem[CD]{CD} A. Cohen and S. Dyatlov, Nonlinear uncertainty principle, \arxiv{2610.37549}.
+\bibitem[D]{D} S. Dyatlov,
+\href{https://doi.org/10.4171/ICM2022/22}{Macroscopic limits of chaotic eigenfunctions},
+\emph{Proc. Int. Cong. Math. 2022}, vol.~5, EMS Press, 2023, 3704--3723.
+\bibitem[DJ]{DJ} S. Dyatlov and L. Jin,
+\href{https://doi.org/10.4310/ACTA.2018.v220.n2.a3}{Semiclassical measures on hyperbolic surfaces have full support},
+\emph{Acta Math.} \textbf{220} (2018), no.~2, 297--339.
+\bibitem[DZ]{DZ} S. Dyatlov and J. Zahl,
+\href{https://doi.org/10.1007/s00039-016-0378-3}{Spectral gaps, additive energy, and a fractal uncertainty principle},
+\emph{Geom. Funct. Anal.} \textbf{26} (2016), no.~4, 1011--1094.
+\bibitem[He]{He} W. He,
+\href{https://doi.org/10.1007/s11854-019-0071-1}{Discretized sum-product estimates in matrix algebras},
+\emph{J. Anal. Math.} \textbf{139} (2019), no.~2, 637--676.
+\bibitem[KM]{KM} E. Kim and N. Miller, Semiclassical measures on hyperbolic manifolds, \arxiv{2503.01528}.
+\bibitem[OSW]{OSW} W. O'Regan, P. Shmerkin and H. Wang, Simple proofs of discretised projection
+theorems, \arxiv{2511.21656}.
+\bibitem[WP1]{res} P. Wu and Q. Peng, Sharp logarithmic residuals and spectral-window exclusion for
+zero-entropy quantum limits on hyperbolic manifolds, Zenodo, December 27, 2026,
+\href{https://doi.org/10.5281/zenodo.25673162}{doi:10.5281/zenodo.25673162}.
+\bibitem[WP2]{three} P. Wu and Q. Peng, A uniform gap above half entropy for quantum limits on
+closed hyperbolic three-manifolds, Zenodo, December 27, 2026,
+\href{https://doi.org/10.5281/zenodo.25676373}{doi:10.5281/zenodo.25676373}.
+\end{thebibliography}
+\end{document}
