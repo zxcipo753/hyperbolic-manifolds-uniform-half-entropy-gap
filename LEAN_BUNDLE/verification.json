@@ -1,0 +1,26 @@
+{
+  "paper_complete": false,
+  "reference": "10.5281/zenodo.25677509",
+  "source_sha256": "5b29e2b1f91b665cb0703477516061249c212d43a0395e5b3e1fb5f5c959a197",
+  "lean": "4.35.0",
+  "mathlib": "v4.35.0",
+  "modules_including_root": 16,
+  "roots": 99,
+  "theorems": 82,
+  "definitions": 17,
+  "gates": {
+    "cold_build": "pass",
+    "leanchecker": "pass",
+    "lean4export_3_1_0_paranoid": "pass",
+    "nanoda": "pass"
+  },
+  "nanoda_declarations": 36722,
+  "nanoda_errors": 0,
+  "export_sha256": "ed24e8997f4f4bdbaf9d3ccf1d9e1d2712426c8661c37ffe2851c51699771c4e",
+  "foundational_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "finite_script_checks": 39215
+}

@@ -1,0 +1,23 @@
+99 roots
+2026-12-27T06:43:37Z lake env lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+2026-12-27T06:43:38Z lake --wfail build
+✔ [3599/3600] Built Gap (2.9s)
+Build completed successfully (3600 jobs).
+2026-12-27T06:44:33Z lake env leanchecker --verbose
+replaying Gap.ImmersedSurfaces
+replaying Gap.Continuation
+2026-12-27T06:45:32Z lake env lean -j 6 Inspect.lean
+  (hfib : ∀ t ∈ F ×ˢ F ×ˢ F, ↑{p ∈ Outputs.sigma Walks | φ (p.fst, p.snd) = t}.card ≤ Cmult) :
+  ↑Outputs.card ≤ Cmult * ↑F.card ^ 3 / Wmin
+2026-12-27T06:45:37Z Export
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"eb6cafb7290e8bd5f2937522d8d804f58f02bafc","version":"4.35.0"}}}
+2026-12-27T06:45:58Z lake env leanchecker-paranoid --from-export Gap.ndjson
+Lean default kernel accepts the solution
+2026-12-27T06:47:43Z lake env nanoda_bin nanoda_config.json
+
+Checked 36722 declarations with no errors
+2026-12-27T06:48:13Z python3 audit.py
+15 source modules plus root, 99 named roots, 82 theorems
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+2026-12-27T06:48:22Z PASS

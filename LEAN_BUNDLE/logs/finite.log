@@ -1,0 +1,56 @@
+pass      76  Fourier gain
+pass     797  admissible steps
+pass      12  affine witnesses
+pass       3  ambient reducibility
+pass    6400  branching duality
+pass      70  cap basis
+pass    3042  cap rounding
+pass     162  coarse fiber packing
+pass       3  collinear
+pass       3  common tangent
+pass      56  commutator
+pass    3029  continuation
+pass    2720  coupled costs
+pass      13  critical case
+pass     797  dual resolution
+pass     160  end derivatives
+pass     195  endpoint contradiction
+pass     136  finite Fourier cancellation
+pass      14  full tangent range
+pass      40  graph identity
+pass       9  heavy fiber
+pass      80  inversion
+pass      30  joint short law
+pass     526  line tilt
+pass      27  linearized sphere
+pass      12  log phase remainder
+pass      10  mean
+pass      40  mixed Hessian
+pass      56  near dilation
+pass       1  noncommuting countertest
+pass      12  nonzero main phase
+pass      56  normal annihilation
+pass       3  normal translates
+pass       1  one-dimensional exception
+pass       4  phase errors
+pass      40  pivot order
+pass   15392  positive projected exponent
+pass      80  reflection order
+pass      12  rescaled log error
+pass      10  reversal
+pass    3029  rich-start window
+pass      33  round preimage
+pass       7  singular cap countertest
+pass      56  skew identity
+pass     120  stereographic
+pass       4  tangent widths
+pass      14  tangential compression
+pass       6  transverse perturbation
+pass     789  tube renewal
+pass      56  two-plane singular values
+pass       7  uncontrolled compression
+pass       3  unrelated tangents
+pass       1  variable-density countertest
+pass     961  walk triangle inequality
+PASS  39215 exact checks in 54 groups
+Finite checks only. The entropy theorem and limiting arguments are analytic.

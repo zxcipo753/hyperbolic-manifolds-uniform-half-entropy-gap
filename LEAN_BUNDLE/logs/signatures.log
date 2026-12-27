@@ -1,0 +1,449 @@
+'Gap.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.block.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u : E) (a : ℝ) (x : E) : E
+'Gap.block_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.block_along.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u : E) (a : ℝ) :
+  Gap.block u a u = (inner ℝ u u - a) • u
+'Gap.block_across' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.block_across.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u x : E) (a : ℝ)
+  (h : inner ℝ u x = 0) : Gap.block u a x = -(inner ℝ u u + a) • x
+'Gap.compression_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.compression_energy.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u x : E) (a : ℝ) :
+  ‖Gap.block u a x‖ ^ 2 = (‖u‖ ^ 2 + a) ^ 2 * ‖x‖ ^ 2 - 4 * a * inner ℝ u x ^ 2
+'Gap.compression_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.compression_lower.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u x : E) {a : ℝ}
+  (ha : 0 ≤ a) : |‖u‖ ^ 2 - a| * ‖x‖ ≤ ‖Gap.block u a x‖
+'Gap.sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.sphere.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x : E) : E × ℝ
+'Gap.on_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.on_sphere.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x : E) :
+  ‖(Gap.sphere x).1‖ ^ 2 + (Gap.sphere x).2 ^ 2 = 1
+'Gap.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.chord.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x y : E) :
+  ‖(Gap.sphere x).1 - (Gap.sphere y).1‖ ^ 2 + ((Gap.sphere x).2 - (Gap.sphere y).2) ^ 2 =
+    4 * ‖x - y‖ ^ 2 / ((1 + ‖x‖ ^ 2) * (1 + ‖y‖ ^ 2))
+'Gap.phase_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.phase_chart.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x y : E) (hxy : x ≠ y) :
+  Real.log (‖(Gap.sphere x).1 - (Gap.sphere y).1‖ ^ 2 + ((Gap.sphere x).2 - (Gap.sphere y).2) ^ 2) =
+    Real.log 4 + 2 * Real.log ‖x - y‖ - (Real.log (1 + ‖x‖ ^ 2) + Real.log (1 + ‖y‖ ^ 2))
+'Gap.continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.continuation {f : ℝ → ℝ} {c k α : ℝ} (hcont : Continuous f) (hmono : MonotoneOn f (Set.Icc 0 1))
+  (hcap : ∀ (a b : ℝ), 0 ≤ a → a ≤ b → b ≤ 1 → f b - f a ≤ k * (b - a)) (hc : 0 < c) (hck : c < k) (hα : 0 < α)
+  (localGain :
+    ∀ (a l : ℝ),
+      0 < l → l < a → l < α → a + 2 * l < 1 → (∀ t ∈ Set.Icc 0 l, c * t ≤ f (a + t) - f a) → k * l ≤ f (a + l) - f a)
+  {r t : ℝ} (hr : 0 < r) (hrt : r < t) (ht : t < 1) (hstart : f r - c * r < f t - c * t) :
+  ∃ a ∈ Set.Ico r t, ∀ y ∈ Set.Icc a 1, f y - f a = k * (y - a)
+'Gap.critical_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.critical_pair {f g : ℝ → ℝ} {n : ℝ} (hf : f 0 = 0) (hg : g 0 = 0)
+  (cap : ∀ p ∈ {f, g}, ∀ (x y : ℝ), 0 ≤ x → x ≤ y → y ≤ 1 → p y - p x ≤ n / 2 * (y - x)) (h : n ≤ f 1 + g 1) (t : ℝ)
+  (ht : t ∈ Set.Icc 0 1) : f t = n / 2 * t ∧ g t = n / 2 * t
+'Gap.active_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.active_dimension {n q p c : ℝ} {m k : ℕ} (hk : q ≤ ↑k) (hp : ↑k - 1 < p) (hvol : p ≤ ↑m)
+  (hproj : n - ↑k < c ∨ 2 * q = n ∧ c = q) (hexpand : 0 < c - n + ↑m → ↑m ≤ q) : m = k ∧ q = ↑k
+'Gap.rigid_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.rigid_paths {f g : ℝ → ℝ} {n q p c α : ℝ} {m k : ℕ} (hq : n / 2 ≤ q) (hk : q ≤ ↑k) (hp : ↑k - 1 < p) (hvol : p ≤ ↑m)
+  (hproj : n - ↑k < c ∨ 2 * q = n ∧ c = q) (hexpand : 0 < c - n + ↑m → ↑m ≤ q) (hcont : Continuous f)
+  (hmono : MonotoneOn f (Set.Icc 0 1)) (hf : f 0 = 0) (hg : g 0 = 0) (hpair : n ≤ f 1 + g 1)
+  (cap : ∀ u ∈ {f, g}, ∀ (x y : ℝ), 0 ≤ x → x ≤ y → y ≤ 1 → u y - u x ≤ q * (y - x))
+  (hinit : Filter.Tendsto (fun t => f t / t) (nhdsWithin 0 (Set.Ioi 0)) (nhds p))
+  (hend : Filter.Tendsto (fun t => (f 1 - f (1 - t)) / t) (nhdsWithin 0 (Set.Ioi 0)) (nhds (n - p))) (hα : 0 < α)
+  (gain :
+    n / 2 < q →
+      0 < c ∧
+        c < p ∧
+          c < q ∧
+            ∀ (a l : ℝ),
+              0 < l →
+                l < a →
+                  l < α → a + 2 * l < 1 → (∀ t ∈ Set.Icc 0 l, c * t ≤ f (a + t) - f a) → q * l ≤ f (a + l) - f a) :
+  m = k ∧ q = ↑k ∧ n = 2 * ↑k ∧ ∀ t ∈ Set.Icc 0 1, f t = n / 2 * t ∧ g t = n / 2 * t
+'Gap.ruzsa_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.ruzsa_triangle.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (A B C : Finset G) :
+  (A - C).card * B.card ≤ (A - B).card * (B - C).card
+'Gap.petridis_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.petridis_lemma.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (A' B C : Finset G) (_hA' : A'.Nonempty)
+  (hmin : ∀ (X : Finset G), X.Nonempty → X ⊆ A' → (A' + B).card * X.card ≤ (X + B).card * A'.card) :
+  (A' + B + C).card * A'.card ≤ (A' + B).card * (A' + C).card
+'Gap.exists_petridis_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.exists_petridis_minimizer.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (A B : Finset G) (hA : A.Nonempty) :
+  ∃ A', A'.Nonempty ∧ A' ⊆ A ∧ ∀ (X : Finset G), X.Nonempty → X ⊆ A → (A' + B).card * X.card ≤ (X + B).card * A'.card
+'Gap.petridis_iterated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.petridis_iterated.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (A' B : Finset G) (hA' : A'.Nonempty)
+  (hmin : ∀ (X : Finset G), X.Nonempty → X ⊆ A' → (A' + B).card * X.card ≤ (X + B).card * A'.card) (k : ℕ) :
+  ↑(A' + k • B).card ≤ (↑(A' + B).card / ↑A'.card) ^ k * ↑A'.card
+'Gap.plunnecke_ruzsa_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.plunnecke_ruzsa_multi.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {k : ℕ} (A : Finset G)
+  (B : Fin k → Finset G) (K_max : ℝ) (hA : A.Nonempty) (hK : 0 ≤ K_max) (hB : ∀ (j : Fin k), ↑(A + B j).card ≤ K_max) :
+  ↑(Finset.univ.sum B).card ≤ ↑A.card * (↑k * K_max / ↑A.card) ^ k
+'Gap.finite_sign_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.finite_sign_switch.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (A B : Finset G) (hA : A.Nonempty)
+  (hB : B.Nonempty) : ↑(A - B).card * ↑A.card * ↑B.card ≤ 4 * ↑(A + B).card ^ 3
+'Gap.off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.off_diagonal.{u_1} {G : Type u_1} [AddCommGroup G] [Fintype G] {χ ψ : AddChar G ℂ} (h : χ ≠ ψ) :
+  ∑ x, χ x * (starRingEnd ℂ) (ψ x) = 0
+'Gap.character_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.character_energy.{u_1, u_2} {G : Type u_1} {ι : Type u_2} [AddCommGroup G] [Fintype G] [Fintype ι]
+  (χ : ι → AddChar G ℂ) (hinj : Function.Injective χ) (b : ι → ℂ) :
+  ∑ x, ‖∑ i, b i * (χ i) x‖ ^ 2 = ↑(Fintype.card G) * ∑ i, ‖b i‖ ^ 2
+'Gap.character_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.character_cancellation.{u_1, u_2} {G : Type u_1} {ι : Type u_2} [AddCommGroup G] [Fintype G] [Fintype ι]
+  (χ : ι → AddChar G ℂ) (hinj : Function.Injective χ) (a : G → ℂ) (b : ι → ℂ) :
+  ‖∑ x, a x * ∑ i, b i * (χ i) x‖ ^ 2 ≤ (∑ x, ‖a x‖ ^ 2) * (↑(Fintype.card G) * ∑ i, ‖b i‖ ^ 2)
+'Gap.scale_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.scale_ledger {l : ℝ} (hl : 0 < l) (hu : l < 1 / 16) {k : ℕ} (hk : 1 ≤ k) :
+  have θ := l / 16;
+  have R := 1 / 2 - θ;
+  have S := 1 / 2 + θ;
+  have W := S + θ;
+  R + S = 1 ∧
+    R + l / 4 > S ∧
+      l / 4 - 2 * θ = 2 * θ ∧ 3 * R - 1 > θ ∧ ↑k * (3 * R / 2 + S - W / 2 - 2 * R) = ↑k * θ / 2 ∧ 0 < min θ (↑k * θ / 2)
+'Gap.no_subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.no_subpower {h X K : ℕ → ℝ} {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hh : Filter.Tendsto h Filter.atTop (nhds 0))
+  (hpos : ∀ᶠ (j : ℕ) in Filter.atTop, 0 < h j) (loss : ∀ (ε : ℝ), 0 < ε → ∀ᶠ (j : ℕ) in Filter.atTop, K j ≤ h j ^ (-ε))
+  (lower : ∀ (ε : ℝ), 0 < ε → ∀ᶠ (j : ℕ) in Filter.atTop, h j ^ ε ≤ X j) :
+  ∃ᶠ (j : ℕ) in Filter.atTop, K j * (h j ^ a + h j ^ b) < X j
+'Gap.finite_closed_cover_exists_open_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.finite_closed_cover_exists_open_interval {m : ℕ} {a b : ℝ} (hab : a < b) (F : Fin m → Set ℝ)
+  (hclosed : ∀ (i : Fin m), IsClosed (F i)) (hcov : Set.Icc a b ⊆ ⋃ i, F i) :
+  ∃ i c d, a ≤ c ∧ c < d ∧ d ≤ b ∧ Set.Ioo c d ⊆ F i
+'Gap.invariant_support_orbit_in_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.invariant_support_orbit_in_closed.{u_1, u_2} {X : Type u_1} {M : Type u_2} [TopologicalSpace X] [MeasurableSpace X]
+  [BorelSpace X] [TopologicalSpace M] [MeasurableSpace M] [BorelSpace M] (φ : ℝ → X → X) (π : X → M)
+  (μ : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ] (K : Set X) (S : Set M)
+  (hφ_cont : ∀ (t : ℝ), Continuous (φ t)) (hπ_cont : Continuous π) (hS_closed : IsClosed S) (hK_closed : IsClosed K)
+  (hK_full : μ Kᶜ = 0) (hK_supp : ∀ (U : Set X), IsOpen U → (U ∩ K).Nonempty → 0 < μ U)
+  (hinv : ∀ (t : ℝ), MeasureTheory.Measure.map (φ t) μ = μ) (hfull : (MeasureTheory.Measure.map π μ) S = 1) :
+  (∀ z ∈ K, ∀ (t : ℝ), φ t z ∈ K) ∧ ∀ z ∈ K, ∀ (t : ℝ), π (φ t z) ∈ S
+'Gap.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.mirror.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v : E) : E →ₗ[ℝ] E
+'Gap.mirror_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.mirror_eq.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v x : E) :
+  (Gap.mirror v) x = x - (2 * inner ℝ v x / inner ℝ v v) • v
+'Gap.mirror_invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.mirror_invol.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {v : E} (hv : inner ℝ v v ≠ 0)
+  (x : E) : (Gap.mirror v) ((Gap.mirror v) x) = x
+'Gap.mirror_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.mirror_dot.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {v : E} (hv : inner ℝ v v ≠ 0)
+  (x y : E) : inner ℝ ((Gap.mirror v) x) ((Gap.mirror v) y) = inner ℝ x y
+'Gap.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.invert.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (v : E) : E
+'Gap.invert_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.invert_dist.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {z v : E} (hz : inner ℝ z z ≠ 0)
+  (hv : inner ℝ v v ≠ 0) :
+  inner ℝ (Gap.invert z - Gap.invert v) (Gap.invert z - Gap.invert v) =
+    inner ℝ (z - v) (z - v) / (inner ℝ z z * inner ℝ v v)
+'Gap.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.coord.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z v : E) : E
+'Gap.coord_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.coord_scale.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {z v : E} (hz : inner ℝ z z ≠ 0)
+  (hv : inner ℝ v v ≠ 0) : inner ℝ (Gap.coord z v) (Gap.coord z v) * inner ℝ v v = inner ℝ (z - v) (z - v) / inner ℝ z z
+'Gap.coord_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.coord_distance.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {z w v : E}
+  (hz : inner ℝ z z ≠ 0) (hw : inner ℝ w w ≠ 0) (hv : inner ℝ v v ≠ 0) :
+  ‖Gap.coord z v - Gap.coord w v‖ ^ 2 = ‖z - w‖ ^ 2 / (‖z‖ ^ 2 * ‖w‖ ^ 2)
+'Gap.ordered_mirrors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.ordered_mirrors.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {z v : E} (hz : inner ℝ z z ≠ 0)
+  (hv : inner ℝ v v ≠ 0) (hd : inner ℝ (z - v) (z - v) ≠ 0) (x : E) :
+  (Gap.mirror (z - v)) ((Gap.mirror z) x) = (Gap.mirror (Gap.coord z v)) ((Gap.mirror v) x)
+'Gap.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.slope.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (z v : E) : E →ₗ[ℝ] E
+'Gap.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.mixed.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (w : ℝ) (v : E) : E →ₗ[ℝ] E
+'Gap.mixed_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.mixed_slope.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (w : ℝ) {z v : E}
+  (hd : inner ℝ (z - v) (z - v) ≠ 0) (x : E) : (Gap.mixed w (z - v)) ((Gap.slope z v) x) = (Gap.mixed w z) x
+'Gap.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.pivot.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (a b : E) : E →ₗ[ℝ] E
+'Gap.pivot_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.pivot_order.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {z w v : E} (hz : inner ℝ z z ≠ 0)
+  (hw : inner ℝ w w ≠ 0) (hv : inner ℝ v v ≠ 0) (hd : inner ℝ (z - v) (z - v) ≠ 0) (hf : inner ℝ (w - v) (w - v) ≠ 0)
+  (x : E) : (Gap.pivot (Gap.coord z v) (Gap.coord w v)) ((Gap.slope w v) x) = (Gap.slope z v) x
+'Gap.return_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.return_walk.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (L M Z : E →ₗ[ℝ] E) (u v a b : E)
+  (hz : Z (M b) = L b) : u - Z v = a + L b - (a - u) - Z (M b + v)
+'Gap.long_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.long_support.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] [TopologicalSpace Ω] {f g : Ω → ℝ → ℝ} {n : ℝ} (hf : Continuous fun x => f x 1)
+  (hg : Continuous fun x => g x 1) (hi : MeasureTheory.Integrable (fun x => f x 1) μ)
+  (hj : MeasureTheory.Integrable (fun x => g x 1) μ) (hm : ∫ (x : Ω), f x 1 ∂μ + ∫ (x : Ω), g x 1 ∂μ ≤ n)
+  (h0 : ∀ x ∈ μ.support, f x 0 = 0) (ha : ∀ x ∈ μ.support, ∀ t ∈ Set.Icc 0 1, n * t ≤ g x t + f x 1 - f x (1 - t))
+  (hb : ∀ x ∈ μ.support, ∀ t ∈ Set.Icc 0 1, n * t ≤ f x t + g x 1 - g x (1 - t)) [HereditarilyLindelofSpace Ω] (x : Ω) :
+  x ∈ μ.support → f x 1 + g x 1 = n ∧ ∀ t ∈ Set.Icc 0 1, g x t = n * t - f x 1 + f x (1 - t)
+'Gap.branching' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.branching {f g : ℝ → ℝ} {n a b : ℝ} (h : ∀ t ∈ Set.Icc 0 1, g t = n * t - f 1 + f (1 - t)) (ha : a ∈ Set.Icc 0 1)
+  (hb : b ∈ Set.Icc 0 1) : f b - f a + g (1 - a) - g (1 - b) = n * (b - a)
+'Gap.endpoint_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.endpoint_sum.{u_1, u_2} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {n : ℝ} (hn : 0 ≤ n) (A B H J : ℕ → Ω → ℝ) (p q : Ω → ℝ)
+  (hp : MeasureTheory.Integrable p μ) (hq : MeasureTheory.Integrable q μ)
+  (hm : ∫ (x : Ω), p x ∂μ + ∫ (x : Ω), q x ∂μ = n)
+  (lim :
+    ∀ᵐ (x : Ω) ∂μ,
+      Filter.Tendsto (fun j => A j x) Filter.atTop (nhds (p x)) ∧
+        Filter.Tendsto (fun j => B j x) Filter.atTop (nhds (q x)) ∧
+          Filter.Tendsto (fun j => H j x - J j x) Filter.atTop (nhds 0))
+  (bd : ∀ (j : ℕ), ∀ᵐ (x : Ω) ∂μ, 0 ≤ A j x + B j x ∧ |H j x - J j x| ≤ n)
+  (iD : ∀ (j : ℕ), MeasureTheory.Integrable (fun x => max (n - (A j x + B j x)) 0) μ)
+  (iE : ∀ (j : ℕ), MeasureTheory.Integrable (fun x => 2 * |H j x - J j x|) μ) {Y : ℕ → Type u_2}
+  [(j : ℕ) → MeasurableSpace (Y j)] (ν : (j : ℕ) → MeasureTheory.Measure (Y j)) (U V W : (j : ℕ) → Y j → ℝ)
+  (edge : ∀ (j : ℕ), ∀ᵐ (y : Y j) ∂ν j, n ≤ W j y + V j y)
+  (idom : ∀ (j : ℕ), MeasureTheory.Integrable (fun y => max (n - (U j y + W j y)) 0) (ν j))
+  (ierr : ∀ (j : ℕ), MeasureTheory.Integrable (fun y => |V j y - U j y|) (ν j))
+  (marg : ∀ (j : ℕ), ∫ (x : Ω), max (n - (A j x + B j x)) 0 ∂μ = ∫ (y : Y j), max (n - (U j y + W j y)) 0 ∂ν j)
+  (law : ∀ (j : ℕ), ∫ (y : Y j), |V j y - U j y| ∂ν j = ∫ (x : Ω), 2 * |H j x - J j x| ∂μ) :
+  ∀ᵐ (x : Ω) ∂μ, p x + q x = n
+'Gap.separated_translates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.separated_translates.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {F : Type u_2}
+  [NormedAddCommGroup F] [NormedSpace ℝ F] {ι : Type u_3} (P : E →ₗ[ℝ] F) (contract : ∀ (z : E), ‖P z‖ ≤ ‖z‖)
+  (L : Finset ι) (B C : Finset E) (base : ι → E) (out : ι → F) (p : F) (s r δ : ℝ)
+  (err : ∀ i ∈ L, ‖P (base i) - out i‖ ≤ δ) (tube : ∀ x ∈ B, ‖P x - p‖ ≤ r)
+  (sep : ∀ i ∈ L, ∀ j ∈ L, i ≠ j → 2 * (s + r + δ) < ‖out i - out j‖) (fine : ∀ x ∈ B, ∀ y ∈ B, x ≠ y → 2 * s < ‖x - y‖)
+  (cov : ∀ i ∈ L, ∀ x ∈ B, ∃ z ∈ C, ‖base i + x - z‖ ≤ s) : L.card * B.card ≤ C.card
+'Gap.coarse_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.coarse_projection.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {F : Type u_2}
+  [NormedAddCommGroup F] [NormedSpace ℝ F] {ι : Type u_3} (P : E →ₗ[ℝ] F) (contract : ∀ (z : E), ‖P z‖ ≤ ‖z‖)
+  (L : Finset ι) (U C : Finset E) (D : Finset F) (base : ι → E) (out : ι → F) (s r δ : ℝ) (hu : U.Nonempty)
+  (proj : ∀ x ∈ U, ∃ p ∈ D, ‖P x - p‖ ≤ r) (err : ∀ i ∈ L, ‖P (base i) - out i‖ ≤ δ)
+  (sep : ∀ i ∈ L, ∀ j ∈ L, i ≠ j → 2 * (s + r + δ) < ‖out i - out j‖) (fine : ∀ x ∈ U, ∀ y ∈ U, x ≠ y → 2 * s < ‖x - y‖)
+  (cov : ∀ i ∈ L, ∀ x ∈ U, ∃ z ∈ C, ‖base i + x - z‖ ≤ s) : L.card * U.card ≤ D.card * C.card
+'Gap.normal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.normal_count.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {F : Type u_2}
+  [NormedAddCommGroup F] [NormedSpace ℝ F] (P : E →ₗ[ℝ] F) (contract : ∀ (z : E), ‖P z‖ ≤ ‖z‖) (U T C : Finset E)
+  (s : ℝ) (ht : ∀ x ∈ T, P x = 0) (sep : ∀ x ∈ U, ∀ y ∈ U, x ≠ y → 2 * s < ‖P x - P y‖)
+  (fine : ∀ x ∈ T, ∀ y ∈ T, x ≠ y → 2 * s < ‖x - y‖) (cov : ∀ x ∈ U, ∀ y ∈ T, ∃ z ∈ C, ‖x + y - z‖ ≤ s) :
+  U.card * T.card ≤ C.card
+'Gap.column_adjoint_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.column_adjoint_norm_le.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {n : ℕ}
+  (B : Fin n → H →L[ℂ] H) {C_B : ℝ} (hCB : 0 ≤ C_B) (hB : ∀ (x : H), ∑ j, ‖(B j) x‖ ^ 2 ≤ C_B * ‖x‖ ^ 2)
+  (J : Finset (Fin n)) (v : Fin n → H) :
+  ‖∑ j ∈ J, (ContinuousLinearMap.adjoint (B j)) (v j)‖ ≤ √C_B * √(∑ j ∈ J, ‖v j‖ ^ 2)
+'Gap.operator_column_hall_quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.operator_column_hall_quantitative.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] {m n : ℕ} (A : Fin m → H →L[ℂ] H) (B : Fin n → H →L[ℂ] H) (u : H) {C_A C_B ε : ℝ} (hCA : 0 ≤ C_A)
+  (hCB : 0 ≤ C_B) (_hε : 0 ≤ ε) (hA : ∀ (x : H), ∑ i, ‖(A i) x‖ ^ 2 ≤ C_A * ‖x‖ ^ 2)
+  (hB : ∀ (x : H), ∑ j, ‖(B j) x‖ ^ 2 ≤ C_B * ‖x‖ ^ 2)
+  (hBu : ‖∑ j, (ContinuousLinearMap.adjoint (B j)) ((B j) u) - u‖ ≤ ε) (I : Finset (Fin m)) (J : Finset (Fin n)) :
+  √(∑ i ∈ I, ‖(A i) u‖ ^ 2) ≤
+    √(C_A * C_B) * √(∑ j ∈ J, ‖(B j) u‖ ^ 2) +
+        √(∑ i ∈ I, ∑ j ∈ Jᶜ, ‖A i ∘SL ContinuousLinearMap.adjoint (B j)‖ ^ 2) * √C_B * ‖u‖ +
+      √C_A * ε
+'Gap.weighted_hall_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.weighted_hall_coupling {m n : ℕ} (E : Fin m → Fin n → Prop) [DecidableRel E] (μ : Fin m → ℝ) (ν : Fin n → ℝ)
+  (hμ0 : ∀ (i : Fin m), 0 ≤ μ i) (hν0 : ∀ (j : Fin n), 0 ≤ ν j) (htot : ∑ i, μ i = ∑ j, ν j)
+  (hHall : ∀ (I : Finset (Fin m)), ∑ i ∈ I, μ i ≤ ∑ j with ∃ i ∈ I, E i j, ν j) :
+  ∃ W,
+    (∀ (i : Fin m) (j : Fin n), 0 ≤ W i j) ∧
+      (∀ (i : Fin m) (j : Fin n), ¬E i j → W i j = 0) ∧
+        (∀ (i : Fin m), ∑ j, W i j = μ i) ∧ ∀ (j : Fin n), ∑ i, W i j = ν j
+'Gap.edgeProb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.edgeProb.{u_2, u_3} {Ω : Type u_2} {α : Type u_3} [Fintype Ω] [DecidableEq α] (w : Ω → ℝ) (E : Ω → Finset α)
+  (e : α) : ℝ
+'Gap.popularEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.popularEdges.{u_2, u_3} {Ω : Type u_2} {α : Type u_3} [Fintype Ω] [DecidableEq α] (U_prod : Finset α) (w : Ω → ℝ)
+  (E : Ω → Finset α) (K : ℝ) : Finset α
+'Gap.exists_pivot_popular_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.exists_pivot_popular_edges.{u_1, u_2} {Vtx : Type u_1} [DecidableEq Vtx] {Ω : Type u_2} [Fintype Ω] [Nonempty Ω]
+  {U V : Finset Vtx} {w : Ω → ℝ} {E : Ω → Finset (Vtx × Vtx)} {K M : ℝ} (hK : 2 ≤ K) (hM : 0 < M)
+  (hw0 : ∀ (ω : Ω), 0 ≤ w ω) (hw1 : ∑ ω, w ω = 1) (hsub : ∀ (ω : Ω), E ω ⊆ U ×ˢ V) (hU : ↑U.card ≤ K * M)
+  (hV : ↑V.card ≤ K * M) (hdense : ∀ (ω : Ω), M ^ 2 / K ≤ ↑(E ω).card) :
+  ∃ ω₀, M ^ 2 / (2 * K) ≤ ↑(E ω₀ ∩ Gap.popularEdges (U ×ˢ V) w E K).card
+'Gap.prune_low_degree_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.prune_low_degree_rows.{u_1} {Vtx : Type u_1} [DecidableEq Vtx] {U V : Finset Vtx} {Γ₀ : Finset (Vtx × Vtx)}
+  {K M : ℝ} (hK : 6 ≤ K) (hM : 0 < M) (hsub : Γ₀ ⊆ U ×ˢ V) (hU : ↑U.card ≤ K * M) (hcard : M ^ 2 / (2 * K) ≤ ↑Γ₀.card) :
+  ∃ Γ ⊆ Γ₀, M ^ 2 / (3 * K) ≤ ↑Γ.card ∧ ∀ e ∈ Γ, M / K ^ 3 ≤ ↑{e' ∈ Γ | e'.1 = e.1}.card
+'Gap.extract_pivot_three_edge_walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.extract_pivot_three_edge_walks.{u_1} {Vtx : Type u_1} [DecidableEq Vtx] {U V : Finset Vtx} {Γ : Finset (Vtx × Vtx)}
+  {K M : ℝ} (hK : 16 ≤ K) (hM : 0 < M) (hsub : Γ ⊆ U ×ˢ V) (hU : ↑U.card ≤ K * M) (hV : ↑V.card ≤ K * M)
+  (hΓ : M ^ 2 / (3 * K) ≤ ↑Γ.card) (hrow_deg : ∀ e ∈ Γ, M / K ^ 3 ≤ ↑{e' ∈ Γ | e'.1 = e.1}.card) :
+  ∃ U₀ V₀,
+    U₀ ⊆ U ∧
+      V₀ ⊆ V ∧
+        M / K ^ 4 ≤ ↑U₀.card ∧
+          M / K ^ 9 ≤ ↑V₀.card ∧
+            M ^ 2 / K ^ 8 ≤ ↑(Γ ∩ U₀ ×ˢ V₀).card ∧
+              ∀ u ∈ U₀,
+                ∀ v ∈ V₀, M ^ 2 / (2 * K ^ 49) ≤ ↑{p ∈ V ×ˢ U₀ | (u, p.1) ∈ Γ ∧ (p.2, p.1) ∈ Γ ∧ (p.2, v) ∈ Γ}.card
+'Gap.retained_parameter_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.retained_parameter_prob.{u_1, u_2} {Vtx : Type u_1} [DecidableEq Vtx] {Ω : Type u_2} [Fintype Ω]
+  {U₀ V₀ : Finset Vtx} {E₀ : Finset (Vtx × Vtx)} {w : Ω → ℝ} {E : Ω → Finset (Vtx × Vtx)} {K M : ℝ} (hK : 2 ≤ K)
+  (hM : 0 < M) (hw0 : ∀ (ω : Ω), 0 ≤ w ω) (hw1 : ∑ ω, w ω = 1) (hE₀_sub : E₀ ⊆ U₀ ×ˢ V₀)
+  (hE₀_card : M ^ 2 / K ^ 8 ≤ ↑E₀.card) (hpop : ∀ e ∈ E₀, K⁻¹ ^ 4 ≤ Gap.edgeProb w E e)
+  (hmax : ∀ (ω : Ω), ↑(E ω ∩ U₀ ×ˢ V₀).card ≤ K ^ 2 * M ^ 2) :
+  K⁻¹ ^ 15 ≤ ∑ ω with M ^ 2 / K ^ 20 ≤ ↑(E ω ∩ U₀ ×ˢ V₀).card, w ω
+'Gap.comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.comm.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (D : E →ₗ[ℝ] E) (e : E) : E →ₗ[ℝ] E
+'Gap.comm_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.comm_factor.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (D : E →ₗ[ℝ] E) {e : E}
+  (he : inner ℝ e e = 1) (u : E) :
+  D ((Gap.refl u) ((Gap.refl e) e)) - (Gap.refl u) ((Gap.refl e) (D e)) -
+      (D ((Gap.refl e) ((Gap.refl u) e)) - (Gap.refl e) ((Gap.refl u) (D e))) =
+    (4 * inner ℝ u e) • (Gap.comm D e) u
+'Gap.rayleigh_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.rayleigh_comm.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (D : E →ₗ[ℝ] E) (e x : E)
+  (hx : ‖x‖ = 1) (eigen : ℝ) (heigen : D x = eigen • x) : |eigen - inner ℝ e (D e)| ≤ ‖(Gap.comm D e) x‖
+'Gap.leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.leakage.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u_2} [Fintype ι]
+  (D : E →ₗ[ℝ] E) {e : E} (he : inner ℝ e e = 1) (b : Module.Basis ι ℝ E) {x y : E} (hx : ‖x‖ = 1) (hy : ‖y‖ = 1)
+  (hDx : D x = x) (hDy : D y = 0) {M η κ : ℝ} (hk : 0 < κ) (cap : ∀ (i : ι), κ ≤ inner ℝ (b i) e)
+  (cx : ∑ i, |(b.repr x) i| ≤ M) (cy : ∑ i, |(b.repr y) i| ≤ M)
+  (forward : ∀ (i : ι), ‖D ((Gap.refl (b i)) ((Gap.refl e) e)) - (Gap.refl (b i)) ((Gap.refl e) (D e))‖ ≤ η)
+  (backward : ∀ (i : ι), ‖D ((Gap.refl e) ((Gap.refl (b i)) e)) - (Gap.refl e) ((Gap.refl (b i)) (D e))‖ ≤ η) :
+  κ ≤ M * η
+'Gap.cutoff_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.cutoff_moment.{u_1, u_2} {Ω : Type u_1} {ι : Type u_2} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} [Fintype ι]
+  (F : ι → Ω → ℂ) {B : ℝ} (hi : ∀ (i j : ι), MeasureTheory.Integrable (fun t => F i t * (starRingEnd ℂ) (F j t)) μ)
+  (hrow : ∀ (i : ι), ∑ j, ‖∫ (t : Ω), F i t * (starRingEnd ℂ) (F j t) ∂μ‖ ≤ B) :
+  ∫ (t : Ω), ‖∑ i, F i t‖ ^ 2 ∂μ ≤ ↑(Fintype.card ι) * B
+'Gap.averaged_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.averaged_bound.{u_1, u_2} {Ω : Type u_1} {ι : Type u_2} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [Fintype ι] (F : ι → Ω → ℂ) (w : Ω → ℂ) {B A M : ℝ}
+  (hi : ∀ (i j : ι), MeasureTheory.Integrable (fun t => F i t * (starRingEnd ℂ) (F j t)) μ)
+  (hrow : ∀ (i : ι), ∑ j, ‖∫ (t : Ω), F i t * (starRingEnd ℂ) (F j t) ∂μ‖ ≤ B) (hw : MeasureTheory.Integrable w μ)
+  (hM : 0 ≤ M) (hm : ∀ᵐ (t : Ω) ∂μ, ‖w t‖ ≤ M) (hA : ∫ (t : Ω), ‖w t‖ ∂μ ≤ A)
+  (hf : MeasureTheory.MemLp (fun t => ∑ i, F i t) 2 μ) :
+  ‖∫ (t : Ω), w t * ∑ i, F i t ∂μ‖ ≤ √(M * A) * √(↑(Fintype.card ι) * B)
+'Gap.labelCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.labelCost (T p : ℝ) : ℝ
+'Gap.suppCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.suppCost (T : ℝ) (N : ℕ) : ℝ
+'Gap.smoothCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.smoothCost.{u_1, u_2} {ι : Type u_1} {α : Type u_2} [Fintype ι] (T : ℝ) (N : ℕ) (p : ι → ℝ) (η : ι → α → ℝ)
+  (z : α) : ℝ
+'Gap.labelCost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.labelCost_nonneg {T p : ℝ} (hT : 0 < T) (hp0 : 0 < p) (hp1 : p ≤ 1) : 0 ≤ Gap.labelCost T p
+'Gap.suppCost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.suppCost_nonneg {T : ℝ} {N : ℕ} (hT : 0 < T) (hN : 1 ≤ N) : 0 ≤ Gap.suppCost T N
+'Gap.smoothCost_le_suppCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.smoothCost_le_suppCost.{u_1, u_2} {ι : Type u_1} {α : Type u_2} [Fintype ι] {T : ℝ} {N : ℕ} {p : ι → ℝ}
+  {η : ι → α → ℝ} (hη0 : ∀ (i : ι) (z : α), 0 ≤ η i z) (z : α) : Gap.smoothCost T N p η z ≤ Gap.suppCost T N
+'Gap.smoothCost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.smoothCost_nonneg.{u_1, u_2} {ι : Type u_1} {α : Type u_2} [Fintype ι] {T : ℝ} {N : ℕ} {p : ι → ℝ} {η : ι → α → ℝ}
+  (hT : 0 < T) (hN : 1 ≤ N) (hp0 : ∀ (i : ι), 0 < p i) (hp1 : ∀ (i : ι), p i ≤ 1) (_hη0 : ∀ (i : ι) (z : α), 0 ≤ η i z)
+  (hη1 : ∀ (i : ι) (z : α), η i z ≤ 1) (hdisj : ∀ (z : α) (i j : ι), η i z ≠ 0 → η j z ≠ 0 → i = j) (z : α) :
+  0 ≤ Gap.smoothCost T N p η z
+'Gap.smoothCost_label_admissibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.smoothCost_label_admissibility.{u_1, u_2} {ι : Type u_1} {α : Type u_2} [Fintype ι] {T : ℝ} {N : ℕ} {p : ι → ℝ}
+  {η : ι → α → ℝ} (hT : 0 < T) (_hN : 1 ≤ N) (hη0 : ∀ (i : ι) (z : α), 0 ≤ η i z) (hη1 : ∀ (i : ι) (z : α), η i z ≤ 1)
+  (hdisj : ∀ (z : α) (i j : ι), η i z ≠ 0 → η j z ≠ 0 → i = j) (z : α) :
+  (∃ i, 0 < η i z ∧ -Real.log (p i / 2) ≤ T * Gap.smoothCost T N p η z) ∨
+    -Real.log (1 / (2 * ↑N)) ≤ T * Gap.smoothCost T N p η z
+'Gap.smoothCost_integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.smoothCost_integral_bound.{u_1, u_2} {ι : Type u_1} {α : Type u_2} [Fintype ι] [MeasurableSpace α]
+  (μ : MeasureTheory.Measure α) [MeasureTheory.IsProbabilityMeasure μ] {T : ℝ} {N : ℕ} {p : ι → ℝ} {η : ι → α → ℝ}
+  {K : ι → Set α} (hT : 0 < T) (hN : 1 ≤ N) (hp0 : ∀ (i : ι), 0 < p i) (hp1 : ∀ (i : ι), p i ≤ 1) (hpsum : ∑ i, p i = 1)
+  (hη0 : ∀ (i : ι) (z : α), 0 ≤ η i z) (_hη1 : ∀ (i : ι) (z : α), η i z ≤ 1)
+  (hdisj : ∀ (z : α) (i j : ι), η i z ≠ 0 → η j z ≠ 0 → i = j) (hKmeas : ∀ (i : ι), MeasurableSet (K i))
+  (hKdisj : Pairwise fun i j => Disjoint (K i) (K j)) (hKcore : ∀ (i : ι), ∀ z ∈ K i, η i z = 1)
+  (hKmass : ∀ (i : ι), (μ (K i)).toReal ≤ p i) (homit : (μ (Set.univ \ ⋃ i, K i)).toReal ≤ 1 / T)
+  (hint : MeasureTheory.Integrable (Gap.smoothCost T N p η) μ) :
+  ∫ (z : α), Gap.smoothCost T N p η z ∂μ ≤ (∑ i, p i * -Real.log (p i) + Real.log 2) / T + Gap.suppCost T N / T
+'Gap.kraft_string_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.kraft_string_count.{u_1} {W : Type u_1} [Fintype W] (prob : W → ℝ) (S : Finset W) (B : ℝ)
+  (hnonneg : ∀ (w : W), 0 ≤ prob w) (hsum : ∑ w, prob w ≤ 1) (hpos : ∀ w ∈ S, 0 < prob w)
+  (hcost : ∀ w ∈ S, -Real.log (prob w) ≤ B) : ↑S.card ≤ Real.exp B
+'Gap.block_product_kraft_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.block_product_kraft_count.{u_1} {ι : Type u_1} [Fintype ι] {m : ℕ} (p : Fin m → ι → ℝ) (S : Finset (Fin m → ι))
+  (B : ℝ) (hnonneg : ∀ (k : Fin m) (i : ι), 0 ≤ p k i) (hsum1 : ∀ (k : Fin m), ∑ i, p k i ≤ 1)
+  (hpos : ∀ w ∈ S, ∀ (k : Fin m), 0 < p k (w k)) (hcost : ∀ w ∈ S, ∑ k, -Real.log (p k (w k)) ≤ B) :
+  ↑S.card ≤ Real.exp B
+'Gap.block_cost_vs_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.block_cost_vs_integral {a : ℤ → ℝ} {T M_a : ℝ} {j0 j1 : ℤ} (hT : 0 < T) (hj : j0 ≤ j1) (ha0 : ∀ (j : ℤ), 0 ≤ a j)
+  (haM : ∀ (j : ℤ), a j ≤ M_a) {frac0 frac1 : ℝ} (hf0 : 0 ≤ frac0 ∧ frac0 ≤ 1) (hf1 : 0 ≤ frac1 ∧ frac1 ≤ 1) :
+  T * ∑ j ∈ Finset.Icc j0 j1, a j ≤ T * (∑ j ∈ Finset.Ioo j0 j1, a j + frac0 * a j0 + frac1 * a j1) + 2 * T * M_a
+'Gap.hyperbolic_ray_angle_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.hyperbolic_ray_angle_decay {d t α : ℝ} (ht : 1 ≤ t) (hsep : Real.sinh (d / 2) = Real.sinh t * Real.sin (α / 2))
+  (hsin : 0 ≤ Real.sin (α / 2)) : Real.sin (α / 2) ≤ 2 * Real.exp (d / 2 - t)
+'Gap.sqrt_sub_one_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.sqrt_sub_one_abs {x : ℝ} (hx : 0 ≤ x) : |√x - 1| = |x - 1| / (√x + 1)
+'Gap.sqrt_sub_one_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.sqrt_sub_one_abs_le {x : ℝ} (hx : 0 ≤ x) : |√x - 1| ≤ |x - 1|
+'Gap.quasimode_propagation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.quasimode_propagation_bound.{u_1} {H : Type u_1} [NormedAddCommGroup H] [NormedSpace ℂ H] {U r : ℝ → H} {h R : ℝ}
+  (hh : 0 < h) (_hR : 0 ≤ R)
+  (hderiv : ∀ (t : ℝ), HasDerivAt (fun s => Complex.exp (Complex.I * ↑s / ↑h) • U s) (-(Complex.I / ↑h) • r t) t)
+  (hr : ∀ (t : ℝ), ‖r t‖ ≤ R) (t : ℝ) : ‖U t - Complex.exp (-(Complex.I * ↑t / ↑h)) • U 0‖ ≤ |t| / h * R
+'Gap.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.refl.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u : E) : E →ₗ[ℝ] E
+'Gap.refl_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.refl_apply.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u x : E) :
+  (Gap.refl u) x = x - (2 * inner ℝ u x) • u
+'Gap.refl_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.refl_twice.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {u : E} (hu : inner ℝ u u = 1)
+  (x : E) : (Gap.refl u) ((Gap.refl u) x) = x
+'Gap.refl_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.refl_symm.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u x y : E) :
+  inner ℝ ((Gap.refl u) x) y = inner ℝ x ((Gap.refl u) y)
+'Gap.refl_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.refl_iso.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {u : E} (hu : inner ℝ u u = 1)
+  (x : E) : ‖(Gap.refl u) x‖ = ‖x‖
+'Gap.skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.skew.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u e x : E) :
+  (Gap.refl u) ((Gap.refl e) x) - (Gap.refl e) ((Gap.refl u) x) =
+    (4 * inner ℝ u e) • (inner ℝ e x • u - inner ℝ u x • e)
+'Gap.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.row.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (c : ℝ) (u v e : E) : E →ₗ[ℝ] E
+'Gap.row_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.row_energy.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (c : ℝ) {u v e : E}
+  (hu : inner ℝ u u = 1) (hv : inner ℝ v v = 1) (he : inner ℝ e e = 1) (x : E) :
+  ‖(Gap.row c u v e) x‖ ^ 2 =
+    4 * c ^ 2 * ((1 - inner ℝ u v ^ 2) * inner ℝ u x ^ 2 + (inner ℝ v x - inner ℝ u v * inner ℝ u x) ^ 2)
+'Gap.normal_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.normal_error.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (a b : ℝ) {u v e x : E}
+  (hu : inner ℝ u x = 0) (hv : inner ℝ v x = 0) (he : inner ℝ e x = 0) :
+  a • (Gap.refl u) ((Gap.refl e) x) - b • (Gap.refl v) ((Gap.refl e) x) = (a - b) • x
+'Gap.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.joint.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u_2} [Fintype ι] (c : ℝ)
+  (u : ι → E) (v e : E) : (ι → E) →ₗ[ℝ] E
+'Gap.joint_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.joint_pairing.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u_2} [Fintype ι]
+  (c : ℝ) (u : ι → E) (v e : E) (z : ι → E) (x : E) :
+  inner ℝ ((Gap.joint c u v e) z) x = ∑ i, inner ℝ (z i) ((Gap.row c (u i) v e) x)
+'Gap.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.joint_bound.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u_2} [Fintype ι]
+  (c : ℝ) {u : ι → E} {v e : E} (hu : ∀ (i : ι), inner ℝ (u i) (u i) = 1) (hv : inner ℝ v v = 1) (he : inner ℝ e e = 1)
+  {s : ℝ} (hs : ∀ (i : ι), s ≤ 1 - inner ℝ (u i) v ^ 2) (x : E) :
+  4 * c ^ 2 * s * ∑ i, inner ℝ (u i) x ^ 2 ≤ ∑ i, ‖(Gap.row c (u i) v e) x‖ ^ 2
+'Gap.joint_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.joint_onto.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u_2} [Fintype ι]
+  [FiniteDimensional ℝ E] [Nonempty ι] (b : Module.Basis (Option ι) ℝ E)
+  (hb : ∀ (i : Option ι), inner ℝ (b i) (b i) = 1) {e : E} (he : inner ℝ e e = 1) {c : ℝ} (hc : c ≠ 0)
+  (hs : ∀ (i : ι), inner ℝ (b (some i)) (b none) ^ 2 < 1) :
+  Function.Surjective ⇑(Gap.joint c (fun i => b (some i)) (b none) e)
+'Gap.basis_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.basis_onto.{u_1, u_2} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type u_2} [Fintype ι]
+  [FiniteDimensional ℝ E] [Nonempty ι] (b : Module.Basis (Option ι) ℝ E)
+  (hb : ∀ (i : Option ι), inner ℝ (b i) (b i) = 1) {e : E} (he : inner ℝ e e = 1) {c : ℝ} (hc : c ≠ 0) :
+  Function.Surjective ⇑(Gap.joint c (fun i => b (some i)) (b none) e)
+'Gap.finite_schur_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.finite_schur_test {m n : ℕ} (K : Fin m → Fin n → ℂ) (u : Fin m → ℂ) (v : Fin n → ℂ) {R C : ℝ} (hR : 0 ≤ R)
+  (hC : 0 ≤ C) (hrow : ∀ (i : Fin m), ∑ j, ‖K i j‖ ≤ R) (hcol : ∀ (j : Fin n), ∑ i, ‖K i j‖ ≤ C) :
+  ‖∑ i, ∑ j, u i * K i j * v j‖ ≤ √(R * C) * √(∑ i, ‖u i‖ ^ 2) * √(∑ j, ‖v j‖ ^ 2)
+'Gap.unit_vector_tail_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.unit_vector_tail_l1.{u_1} {α : Type u_1} [DecidableEq α] (X : Finset α) (u : α → ℂ) {T : ℝ} (hT : 0 < T)
+  (hunit : ∑ x ∈ X, ‖u x‖ ^ 2 ≤ 1) : ∑ x ∈ X with T < ‖u x‖, ‖u x‖ ≤ T⁻¹
+'Gap.two_square_heavy_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.two_square_heavy_rows.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq α] [DecidableEq β] (X : Finset α)
+  (Parents : Finset β) (H : α → β → ℝ) {D A NX : ℝ} (hD : 4 ≤ D) (hA : 0 < A) (hNX : 0 < NX) (hX : ↑X.card ≤ D * NX)
+  (hP : ↑Parents.card ≤ D ^ 2 * A) (_hH0 : ∀ x ∈ X, ∀ I ∈ Parents, 0 ≤ H x I)
+  (hHmax : ∀ x ∈ X, ∀ I ∈ Parents, H x I ≤ D ^ 2) (hsum : D⁻¹ * A * NX ≤ ∑ x ∈ X, ∑ I ∈ Parents, H x I) :
+  (D⁻¹ ^ 4 - D⁻¹ ^ 5) * NX / D ^ 2 ≤ ↑{x ∈ X | D⁻¹ ^ 6 * A ≤ ↑{I ∈ Parents | D⁻¹ ^ 8 ≤ H x I}.card}.card
+'Gap.two_square_good_bumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.two_square_good_bumps.{u_1} {ι : Type u_1} [DecidableEq ι] (Bumps : Finset ι) (val : ι → ℝ) {D Q d M : ℝ}
+  (hD : 2 ≤ D) (hQ : 0 < Q) (hd : 0 < d) (hM : 0 < M) (hBcard : ↑Bumps.card ≤ D ^ 2 * Q)
+  (hval_ub : ∀ b ∈ Bumps, val b ≤ D ^ 12 * d ^ 2 / M) (hsum : D⁻¹ ^ 92 * Q * d ^ 2 / M ≤ ∑ b ∈ Bumps, val b) :
+  D⁻¹ ^ 106 * Q ≤ ↑{b ∈ Bumps | D⁻¹ ^ 105 * d ^ 2 / M ≤ val b}.card
+'Gap.two_square_partner_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.two_square_partner_graph.{u_1} {α : Type u_1} [DecidableEq α] (Pairs : Finset α) (Partner : α → Finset α) {D M : ℝ}
+  (hD : 2 ≤ D) (hM : 0 < M) (hPcard : ↑Pairs.card ≤ D ^ 4 * M ^ 2) (hPsub : ∀ p ∈ Pairs, Partner p ⊆ Pairs)
+  (hPub : ∀ p ∈ Pairs, ↑(Partner p).card ≤ D ^ 6 * M) (hquad : D⁻¹ ^ 120 * M ^ 3 ≤ ∑ p ∈ Pairs, ↑(Partner p).card) :
+  have G := {p ∈ Pairs | D⁻¹ ^ 130 * M ≤ ↑(Partner p).card};
+  D⁻¹ ^ 140 * M ^ 2 ≤ ↑G.card ∧
+    ∀ S ⊆ G, (∀ p₁ ∈ S, ∀ p₂ ∈ S, p₁ ≠ p₂ → Disjoint (Partner p₁) (Partner p₂)) → ↑S.card ≤ D ^ 134 * M
+'Gap.walk_count_to_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gap.walk_count_to_packing.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [DecidableEq α] [DecidableEq β]
+  [DecidableEq γ] (Outputs : Finset α) (Walks : α → Finset β) (F : Finset γ) (φ : α × β → γ × γ × γ) {Wmin Cmult : ℝ}
+  (hW : 0 < Wmin) (hwalks : ∀ o ∈ Outputs, Wmin ≤ ↑(Walks o).card)
+  (hmaps : ∀ o ∈ Outputs, ∀ w ∈ Walks o, φ (o, w) ∈ F ×ˢ F ×ˢ F)
+  (hfib : ∀ t ∈ F ×ˢ F ×ˢ F, ↑{p ∈ Outputs.sigma Walks | φ (p.fst, p.snd) = t}.card ≤ Cmult) :
+  ↑Outputs.card ≤ Cmult * ↑F.card ^ 3 / Wmin

@@ -1,0 +1,48 @@
+# Formal scope of the all-dimensional half-entropy companion
+
+paper_complete: false
+
+The reference is Qian Peng and Peiwei Wu, *A uniform gap above half entropy for quantum limits on closed hyperbolic manifolds*, [DOI 10.5281/zenodo.25677509](https://doi.org/10.5281/zenodo.25677509). The supplied TeX has SHA-256 `5b29e2b1f91b665cb0703477516061249c212d43a0395e5b3e1fb5f5c959a197`. Throughout, n = d − 1. The manuscript's gap is existential for each fixed d ≥ 3. There is no effective gap value in the paper. No theorem in this package asserts the quantum-limit entropy bound.
+
+## Main deductions in Lean
+
+The exact hypotheses, conclusions and axiom reports are in [the signature log](logs/signatures.log). All names below are in namespace `Gap`. Variables in the inner product arguments range over arbitrary real inner product spaces unless a finite dimension is explicitly required.
+
+### Orbit coding and path laws, §§1–2
+
+* [SmoothCost](Gap/SmoothCost.lean) uses log(2/p)/T and log(2N)/T. The disjoint bump calculation gives label admissibility and a probability integral bounded by name entropy divided by T plus (log 2 + c*)/T. Product Kraft counting, the two-boundary-block loss, the ray estimate from the hyperbolic sine identity, square-root perturbation and a norm estimate for a differentiable phase-corrected orbit are included. Construction of the partition and bump functions, the dynamical entropy limit and spectral calculus are external.
+* [PathCoupling](Gap/PathCoupling.lean) proves the Hilbert-space adjoint and block inequalities and constructs a nonnegative edge-supported matrix from finite weighted Hall inequalities. This is the finite transport step.
+* [Laws](Gap/Laws.lean) proves (9) on the full support from the two inequalities (7), continuity at the endpoint as a function of the sample, and an upper mean bound. The proof integrates the excess and uses closedness of its zero set. `branching` gives the logarithmic identity in (12).
+* `endpoint_sum` uses normalized initial and final increments A and B, and initial quotients H and J at t and 2t. It accepts distinct coupling spaces at each index. It takes the edge inequality and the relevant two moment identities from (8), integrability, bounds, almost sure convergence and the endpoint means. It proves the expected positive-part estimate, passes to the limit by dominated convergence twice, and obtains p₀+p₁=n almost surely. Construction of the laws, their weak limits, stationarity and the almost sure existence of the derivative limits are external.
+
+### Fourth moment and additive structure, §§3–4
+
+* [TwoSquare](Gap/TwoSquare.lean) contains finite Schur and truncation estimates, heavy rows, good bumps, partner counts and packing by walk counts. The finite losses in this module are explicit sufficient thresholds inherited from the three-dimensional argument. The oscillatory integral bounds supplying these thresholds are external.
+* [PivotGraph](Gap/PivotGraph.lean) uses an arbitrary vertex type with decidable equality. It proves popular edge selection, row pruning, neighborhood extraction with at least M²/(2K⁴⁹) walks and the retained parameter estimate. [CoveringSumsets](Gap/CoveringSumsets.lean) proves Ruzsa triangle, the Petridis minimization and iteration, multiple sums and sign switching in additive commutative groups. No complex scalar commutation is used for the matrix return.
+* [Packing](Gap/Packing.lean) proves a metric version of the counting step of (17). A contractive linear map, an r-cover D of the projection of U and a fine s-cover C of the specified translates give |L||U| ≤ |D||C| for outputs separated by more than 2(s+r+δ), with lifting error δ and fine separation greater than 2s. It selects a largest fiber and injects translated points into the given cover. `normal_count` gives |U||T| ≤ |C| when T is separated in the kernel and the representatives are separated after projection. Passing to minimal covering numbers at exact radii, grid rounding and subpower comparisons remain external.
+
+### Reflection geometry and path rigidity, §§5–8
+
+* [Inversion](Gap/Inversion.lean) uses z = x − yⱼ and v = yᵢ − yⱼ. The coordinate is tₓ/‖v‖. Squared distance and scale, the ordered identity for R(z−v)R(z), mixed Hessian composition, pivot order ZΛ₀=Λ and the return-walk formula are proved for actual linear maps. No two-plane orientation or dimension restriction is needed.
+* [Rigidity](Gap/Rigidity.lean) and [Tangent](Gap/Tangent.lean) prove the skew identity and a quantitative commutator estimate. If unit witnesses have eigenvalues one and zero and basis coordinate one-norm at most M, basis cap products are at least κ>0, and both ordered commutators at the pivot are bounded by η, then κ ≤ Mη. The proof compares the two Rayleigh quotients. The passage from one off-diagonal block to both commutators, conditioning of the basis and He's expansion theorem are external.
+* [Continuation](Gap/Continuation.lean) proves the scalar dimension test and the continuous continuation argument. The latter minimizes f(x)−cx to find a start, maximizes the endpoint of the linear interval by compactness and crosses every proposed last endpoint below one using monotonicity. `rigid_paths` uses initial and terminal quotient limits, the cap and endpoint sum, p ≤ m, the dimension inequality m ≤ q when c−n+m>0, and the local gain on rich intervals in the supercritical case. It deduces m=k=q, n=2k and f(t)=g(t)=nt/2. This is conditional on the named growth inputs. They are the conclusions needed from the analytic and geometric arguments, not consequences of the coupling alone. For example, n=2k, m=k, p=q=c=k and f(t)=g(t)=kt meet the hypotheses for k≥1.
+* `basis_onto` proves surjectivity of the sum of the k−1 equal-dilation differences in (36) on independent inputs. The index set for a unit basis is Option ι, with ι finite and nonempty. The shared right reflection is arbitrary with unit normal, and the dilation is nonzero. A zero adjoint vector has zero pairing with the entire basis. No rank premise is imposed on the sum. `row_energy` and `joint_bound` quantify the adjoint energy, while `normal_error` gives the exact residual from mismatched dilations. The construction of a well-conditioned basis in one bin, singular-coordinate packing of the product input and iterative tube selection are external. In particular the line case requires a different geometric argument.
+
+### Phase, oscillation and support, §§6, 9–10
+
+* [Compression](Gap/Compression.lean) proves the unit sphere, chord and logarithmic chart identities. It computes the two eigenvalues of the tangential compression after removing the common scalar w/‖v‖⁴. With u=Pv and a=‖P⊥v‖², the lower norm factor is |‖u‖²−a|. Selection and stability of a common sphere and the Taylor remainder on a rectangle remain external.
+* [Sampling](Gap/Sampling.lean) expands a continuous second moment under an arbitrary measure including a possible cutoff. If each row of the integrated correlation matrix has absolute sum ≤ B, the moment is ≤ |ι|B. With weight mass ≤ A and essential supremum ≤ M, the averaged integral is bounded by √(MA)√(|ι|B). Fourier decay for the concrete cutoff, the frequency multiplicity bound, replacement of samples and assembly over cube pairs are external.
+* [Fourier](Gap/Fourier.lean) proves character orthogonality, energy and weighted cancellation for any finite abelian group and distinct frequencies. It checks the scale gain kθ/2 for every k≥1 and proves that two positive power gains with a subpower loss beat a subpower lower bound along a sequence tending to zero. The finite group result is a separate exact model.
+* [ImmersedSurfaces](Gap/ImmersedSurfaces.lean) proves the finite closed-cover interval lemma and orbit containment under an invariant probability and the stated support hypotheses. Geodesic sheet continuation and the entropy comparison for the immersion are external.
+
+The package does not construct closed hyperbolic manifolds, long-time quantization, semiclassical measures or the boundary reduction. Neither Theorem 1 nor Corollary 2 is formalized end to end. The companion Python checks in [finite.log](logs/finite.log) were run separately and have no role in Lean proofs.
+
+## Provenance
+
+The six files SmoothCost, PathCoupling, TwoSquare, PivotGraph, CoveringSumsets and ImmersedSurfaces adapt selected results from the supplied MIT-licensed three-dimensional companion by Peiwei Wu and Qian Peng. Changes include the cost normalization, general vertex types and removal of dimension-specific material. See [LICENSE](LICENSE). The remaining nine modules are specific to this formalization.
+
+## Reproduction
+
+Run `shasum -a 256 -c SHA256SUMS` from this directory before regenerating files. The standard-library script `python3 -I -B audit.py` reads the compressed export and compares its digest, declaration names, declaration kinds, exporter header and axiom set with the sources and the recorded checker output. It is a consistency audit only.
+
+On the designated Linux host use a separate working copy with the pinned Mathlib packages and oleans, Lean 4.35.0, leanexport 3.1.0, leanchecker-paranoid, nanoda_bin and xz available. Run `bash gates.sh` there. It regenerates Inspect.lean and roots.txt, deletes the project build cache, builds under warning-as-error, replays modules, records signatures and axioms, exports all named roots and checks that same uncompressed stream with both independent checkers before compression. Dependency caches are retained. The original reference script is outside the bundle and its separate log is not regenerated by gates.sh.

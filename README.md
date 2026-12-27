@@ -2,40 +2,64 @@
 
 **Qian Peng and Peiwei Wu**  
 December 27, 2026  
-Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
+Correspondence to [Qian Peng](mailto:z5682221@gmail.com)
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py)
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff)
 
-## Main result
+## Theorem 1
 
-For each integer $d\ge 3$ there exists $\epsilon_d>0$ such that every semiclassical limit $\mu$ of normalized quasimodes on a closed real hyperbolic $d$-manifold of curvature $-1$ satisfies
+For every integer $d\ge 3$, set $n=d-1$. On any closed real hyperbolic $d$-manifold of curvature $-1$, every semiclassical limit $\mu$ of normalized quasimodes satisfying $\|(-h^2\Delta_M-1)u_h\|_2=o(h/|\log h|)$ obeys
 
 $$
-h_{\mathrm{KS}}(\mu)\ge \frac{d-1}{2}+\epsilon_d
+h_{\mathrm{KS}}(\mu)\ge \frac{d-1}{2}+\epsilon_d,
+\qquad
+\epsilon_d=\frac{1}{2(2K)^N P^{84 C^5}}.
 $$
 
-provided $\|(-h^2\Delta_M-1)u_h\|_2=o(h/|\log h|)$. This includes Laplace eigenfunctions. Entropy uses natural logarithms and the time-one map of the unit-speed geodesic flow.
+Entropy uses natural logarithms and the time-one map of the unit-speed geodesic flow. For Laplace eigenfunctions this gives the strict inequality in [Dyatlov’s ICM Conjecture 9](https://ems.press/content/book-chapter-files/33266#page=12) in dimensions $d\ge3$. The [three-dimensional theorem of Wu and Peng](https://doi.org/10.5281/zenodo.25676373) gives a larger constant for $d=3$.
 
-Each realizing sequence stays on a fixed manifold. The gap depends only on dimension. The proof gives no explicit value and makes no claim of a common gap as dimension increases. The projected measure cannot give full mass to the image of a closed immersed totally geodesic $j$-manifold when $2j\le d+1$, including equality.
+## Computing the rational gap
 
-The paper addresses [Dyatlov's ICM Conjecture 9, p. 3715](https://ems.press/content/book-chapter-files/33266#page=12) for $d\ge3$. It extends the range to $d\ge4$ and includes an independent derivation of the bound in dimension three. The earlier three-dimensional result with an explicit constant is [Peiwei Wu and Qian Peng, *A uniform gap above half entropy for quantum limits on closed hyperbolic three-manifolds*](https://doi.org/10.5281/zenodo.25676373), Zenodo, December 27, 2026.
+Formula (A) on page 2 uses only the dimension. Set $H=(10^6n)^{100}$, $J=128n^2$ and $b_*=2^J$. Compute
 
-## Guide to the proof
+$$
+W_0=16,\qquad W_{i+1}=2^{100}(J+1)^4 W_i^6\quad(0\le i<J),
+$$
 
-- Sections 1–2 encode orbit costs and extract two limiting paths with a common initial slope. This is where uniformity over manifolds enters.
-- Sections 3–5 pass from a paired fourth moment to a common set with small sums under many linear maps. Projection and matrix expansion force an integer maximal slope.
-- Sections 6–7 place both boundary sets near a common sphere and rule out a maximal slope above half dimension.
-- Sections 8–9 cancel the normal actions and obtain a power saving from tangential oscillation. Section 10 treats the exceptional line case and proves the immersion corollary.
+$$
+P=(HW_J 2^{10b_*})^{100},\qquad C=P^{100(n+1)},\qquad \delta=P^{-4C^5},
+$$
+
+$$
+K=(100n/\delta)^2,\qquad N=n^2\delta^{-10}.
+$$
+
+The denominator is an integer specified before choosing a manifold. Each realizing sequence lives on a fixed manifold. The proof still makes qualitative choices of charts, support pairs and energy fibers. It gives no common semiclassical threshold, no gap uniform in dimension and no extension to arbitrary fixed multiples of the logarithmic width.
+
+## Reading the proof
+
+- Sections 1–2 couple forward and backward orbit costs. A finite second-moment bound selects a common time window. In the balanced case a new pair works on the full interval.
+- Sections 3–5 turn a paired fourth moment into projected sumset estimates. A Capelli polynomial gives the same invertible factor in all coordinate slots. Scalar elimination then yields the explicit exponent in (23).
+- Sections 6–7 locate a common sphere and restart at successive minima. The accumulated error is independent of the chosen window length.
+- Sections 8–9 control normal widths in the balanced case and obtain a power saving from tangential oscillation. Section 10 shows that the projected measure cannot give full mass to the image of a closed immersed totally geodesic $j$-manifold when $2j\le d+1$.
 
 ## Reproduction
 
-From this directory, run
+The bibliography is included in the source. To build the paper and run the standalone checks with Python 3.9 or later, use
 
 ```sh
-tectonic main.tex
+pdflatex -halt-on-error main.tex
+pdflatex -halt-on-error main.tex
+pdflatex -halt-on-error main.tex
 python3 -I -B verify.py
+python3 -I -B verify.py --dimension 4
 ```
 
-The bibliography is included in the source. The Python script uses only the standard library. A successful run prints `PASS  39215 exact checks in 54 groups` followed by a scope statement.
+The dimension option prints the exact symbolic expression and runs the same checks. In that output, `b`, `W` and `G` stand for $b_*$, $W_J$ and $\Gamma$. The script leaves the large powers unexpanded.
 
-The checks cover finite rational examples of the reflection and pivot identities, matrix ranks, sphere incidence, path and covering relations, and scale inequalities. They also bound the logarithmic phase remainder on twelve rectangles and test four finite Fourier grids. The semiclassical estimates, limits of path laws, application of the expansion theorem, propagation across scales, and entropy conclusion are proved analytically in the paper.
+The tests use the standard library and exact arithmetic. They include finite geometry, path, matching and sumset examples, nine alternating slots in a three-dimensional matrix example, 16 phase rectangles, three Fourier grids and 31 monomial comparisons conditional on the stated base inequalities. The semiclassical estimates, limiting laws, projection theorem, iteration and entropy conclusion are proved analytically.
+
+
+## Companion Lean 4 Formalization (`LEAN_BUNDLE/`)
+
+A companion Lean 4 formalization (`LEAN_BUNDLE/`, full module scope in `LEAN_BUNDLE/SCOPE.md`) accompanies the v1.0.0 structural core across 15 modules (82 theorems and 17 definitions), formalizing the dimension-free algebraic, metric-combinatorial, reflection-geometry, path-continuation, and second-moment components. The main entropy bound (Theorem 1, including the v2.0.0 explicit computable rational formula for `epsilon_d`) and immersion corollary (Corollary 2) are proved analytically with companion Python verification script `verify.py`.

@@ -1,0 +1,3 @@
+ed24e8997f4f4bdbaf9d3ccf1d9e1d2712426c8661c37ffe2851c51699771c4e export SHA256
+15 source modules plus root, 99 named roots, 82 theorems
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
